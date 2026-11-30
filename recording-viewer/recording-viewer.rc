@@ -1,0 +1,34 @@
+// SecureVNC Recordings Viewer resources: the program icon and version.
+
+#include <windows.h>
+
+1 ICON "res/app.ico"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,6,0,0
+ PRODUCTVERSION 1,6,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904e2"
+        BEGIN
+            VALUE "CompanyName", "SecureVNC"
+            VALUE "FileDescription", "SecureVNC Recordings Viewer"
+            VALUE "FileVersion", "1, 6, 0, 0"
+            VALUE "InternalName", "SecureVNCRecordings"
+            VALUE "LegalCopyright", "Copyright (C) 2023 GlavSoft LLC. Modifications (C) 2026 SecureVNC project contributors, github.com/dm3942/SecureVNC"
+            VALUE "OriginalFilename", "SecureVNCRecordings.exe"
+            VALUE "ProductName", "SecureVNC"
+            VALUE "ProductVersion", "1, 6, 0, 0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1250
+    END
+END

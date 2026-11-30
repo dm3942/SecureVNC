@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Fragment>
+    <?include product_definitions.wxi?>
+
+    <!-- Uninstalling the viewer deletes all of the uninstalling user's viewer
+         data: settings, known hosts, certificate and private key, logs. -->
+    <CustomAction Id="ResetViewerOnUninstall"
+                  FileKey="viewerEXE"
+                  ExeCommand="-reset-all -silent"
+                  Impersonate="yes"
+                  Execute="deferred"
+                  Return="ignore" />
+
+    <?ifndef SERVER_FREE ?>
+    <Binary Id="SetupHelperBin" SourceFile="$(var.BinFolder)\setup-helper.dll"/>
+
+    <CustomAction Id="AllowSas"
+                  BinaryKey="SetupHelperBin"
+                  DllEntry='AllowSas'
+                  Impersonate="no"
+                  Execute="commit"
+                  Return="ignore" />
+
+    <!-- Warns about Windows versions without TLS 1.3 (shown, or logged in
+         silent installs); never fails the installation. -->
+    <CustomAction Id="WarnIfNoTls13"
+                  BinaryKey="SetupHelperBin"
+                  DllEntry='WarnIfNoTls13'
+                  Execute="immediate"
+                  Return="ignore" />
+
+    <!-- Creates the local groups "SecureVNC Users" (full control) and
+         "SecureVNC View-only Users" with descriptions, and asks the user to
+         add accounts while "SecureVNC Users" is empty. Groups stay on
+         uninstall so their members are kept. -->
+    <CustomAction Id="CreateAccessGroups"
+                  BinaryKey="SetupHelperBin"
+                  DllEntry='CreateAccessGroups'
+                  Impersonate="no"
+                  Execute="deferred"
+                  Return="ignore" />
+
+    <!-- Uninstalling the server deletes its settings, its own certificates
+         and private keys and its text logs, but keeps session recordings:
+         the computer's (as SYSTEM) and the uninstalling user's. -->
+    <CustomAction Id="ResetServerOnUninstall"
+                  FileKey="tvnserverEXE"
+                  ExeCommand="-reset-settings -reset-certificates -reset-logs -silent"
+                  Impersonate="no"
+                  Execute="deferred"
+                  Return="ignore" />
+    <CustomAction Id="ResetServerUserOnUninstall"
+                  FileKey="tvnserverEXE"
+                  ExeCommand="-reset-settings -reset-certificates -reset-logs -silent"
+                  Impersonate="yes"
+                  Execute="deferred"
+                  Return="ignore" />
+
+    <CustomAction Id="RegService"
+                  FileKey="tvnserverEXE"
+                  ExeCommand="-reinstall -silent"
+                  Impersonate="no"
+                  Execute="commit"
+                  Return="ignore" />
+
+    <CustomAction Id="UnregService"
+                  FileKey="tvnserverEXE"
+                  ExeCommand="-remove -silent"
+                  Impersonate="no"
+                  Execute="commit"
+                  Return="ignore" />
+
+    <CustomAction Id="StartService"
+                  FileKey="tvnserverEXE"
+                  ExeCommand="-start"
+                  Impersonate="no"
+                  Execute="commit"
+                  Return="ignore" />
+
+    <CustomAction Id="SetPasswordsAction"
+                  FileKey="tvnserverEXE"
+                  ExeCommand='-checkservicepasswords'
+                  Impersonate="no"
+                  Execute="commit"
+                  Return="ignore" />
+
+    <CustomAction Id="SetDataForPasswordsActionSilently"
+                  Return="check"
+                  Property="SetPasswordsActionSilently"
+                  Value="[VALUE_OF_PASSWORD]" />
+    <CustomAction Id="SetPasswordsActionSilently"
+                  BinaryKey="SetupHelperBin"
+                  DllEntry='SetRfbPassword'
+                  Impersonate="no"
+                  Execute="commit"
+                  Return="check" />
+
+    <CustomAction Id="SetDataForViewOnlyPasswordsActionSilently"
+                  Return="check"
+                  Property="SetViewOnlyPasswordsActionSilently"
+                  Value="[VALUE_OF_VIEWONLYPASSWORD]" />
+    <CustomAction Id="SetViewOnlyPasswordsActionSilently"
+                  BinaryKey="SetupHelperBin"
+                  DllEntry='SetViewOnlyPassword'
+                  Impersonate="no"
+                  Execute="commit"
+                  Return="check" />
+
+    <CustomAction Id="SetDataForControlPasswordsActionSilently"
+                  Return="check"
+                  Property="SetControlPasswordsActionSilently"
+                  Value="[VALUE_OF_CONTROLPASSWORD]" />
+    <CustomAction Id="SetControlPasswordsActionSilently"
+                  BinaryKey="SetupHelperBin"
+                  DllEntry='SetControlPassword'
+                  Impersonate="no"
+                  Execute="commit"
+                  Return="check"/>
+
+    <?endif?>
+
+    <CustomAction Id='AlreadyUpdated' Error='SecureVNC has already been updated to $(var.Version) or newer.' />
+    <CustomAction Id='NoDowngrade' Error='A later version of [ProductName] is already installed.' />
+
+  </Fragment>
+</Wix>

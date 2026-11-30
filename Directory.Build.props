@@ -1,0 +1,20 @@
+<Project>
+  <!--
+    Build outputs (programs, libraries, intermediate files) go outside the
+    source tree, so the repository holds source only. By default they go to
+    the SecureVNC-build folder next to this one:
+
+      <parent>\SecureVNC\          source (this repository)
+      <parent>\SecureVNC-build\    Release\x64, Release\x86, msi\
+
+    Override with the SECUREVNC_BUILD environment variable or
+    /p:SecureVncBuildRoot=D:\somewhere\ on the MSBuild command line.
+    wix-installer\make-msi.bat uses the same folder.
+  -->
+  <PropertyGroup>
+    <SecureVncBuildRoot Condition="'$(SecureVncBuildRoot)' == '' and '$(SECUREVNC_BUILD)' != ''">$(SECUREVNC_BUILD)</SecureVncBuildRoot>
+    <SecureVncBuildRoot Condition="'$(SecureVncBuildRoot)' == ''">$(MSBuildThisFileDirectory)..\SecureVNC-build</SecureVncBuildRoot>
+    <SecureVncBuildRoot>$([System.IO.Path]::GetFullPath('$(SecureVncBuildRoot)'))</SecureVncBuildRoot>
+    <SecureVncBuildRoot Condition="!HasTrailingSlash('$(SecureVncBuildRoot)')">$(SecureVncBuildRoot)\</SecureVncBuildRoot>
+  </PropertyGroup>
+</Project>

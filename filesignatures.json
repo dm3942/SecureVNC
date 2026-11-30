@@ -1,0 +1,3145 @@
+{
+  "schemaVersion": 1,
+  "source": "https://en.wikipedia.org/wiki/List_of_file_signatures",
+  "sourceRevision": 1376244657,
+  "sourceRevisionUtc": "2026-09-23T00:38:07Z",
+  "retrievedUtc": "2026-11-09T01:52:23Z",
+  "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Derived from the Wikipedia article above; redistributions of this file must keep this attribution and licence.",
+  "notes": "hex: space-separated bytes, '??' matches any byte. offset: bytes from the start of the file. A file passes if any signature listed for its extension matches. textTypes have no signature and must be readable text from byte 0. origin: 'Wikipedia' rows come from the article; 'SecureVNC' rows are product rules added on top.",
+  "textTypes": [
+    ".csv",
+    ".txt",
+    ".log"
+  ],
+  "signatures": [
+    {
+      "extensions": [
+        ".123"
+      ],
+      "description": "Lotus 1-2-3 spreadsheet (v9) file",
+      "offset": 0,
+      "hex": "00 00 1A 00 05 10 04",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".3gp",
+        ".3g2"
+      ],
+      "description": "3rd Generation Partnership Project 3GPP and 3GPP2 multimedia files",
+      "offset": 4,
+      "hex": "66 74 79 70 33 67",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".7z"
+      ],
+      "description": "7-Zip File Format",
+      "offset": 0,
+      "hex": "37 7A BC AF 27 1C",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".8svx",
+        ".8sv",
+        ".svx",
+        ".snd",
+        ".iff"
+      ],
+      "description": "IFF 8-Bit Sampled Voice",
+      "offset": 0,
+      "hex": "46 4F 52 4D ?? ?? ?? ?? 38 53 56 58",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".acbm",
+        ".iff"
+      ],
+      "description": "Amiga Contiguous Bitmap",
+      "offset": 0,
+      "hex": "46 4F 52 4D ?? ?? ?? ?? 41 43 42 4D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".accdb"
+      ],
+      "description": "Microsoft Access 2007 Database",
+      "offset": 0,
+      "hex": "00 01 00 00 53 74 61 6E 64 61 72 64 20 41 43 45 20 44 42",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ace"
+      ],
+      "description": "ACE (compressed file format)",
+      "offset": 7,
+      "hex": "2A 2A 41 43 45 2A 2A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".adx"
+      ],
+      "description": "Approach index file",
+      "offset": 0,
+      "hex": "03 00 00 00 41 50 50 52",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".aff"
+      ],
+      "description": "Advanced Forensics Format",
+      "offset": 0,
+      "hex": "41 46 46",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".aiff",
+        ".aif",
+        ".aifc",
+        ".snd",
+        ".iff"
+      ],
+      "description": "Audio Interchange File Format",
+      "offset": 0,
+      "hex": "46 4F 52 4D ?? ?? ?? ?? 41 49 46 46",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".alias"
+      ],
+      "description": "macOS file Alias (Symbolic link)",
+      "offset": 0,
+      "hex": "62 6F 6F 6B 00 00 00 00 6D 61 72 6B 00 00 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".amr"
+      ],
+      "description": "Adaptive Multi-Rate ACELP (Algebraic Code Excited Linear Prediction) Codec, commonly audio format with GSM cell phones.",
+      "offset": 0,
+      "hex": "23 21 41 4D 52",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".anbm",
+        ".iff"
+      ],
+      "description": "IFF Animated Bitmap",
+      "offset": 0,
+      "hex": "46 4F 52 4D ?? ?? ?? ?? 41 4E 42 4D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ani"
+      ],
+      "description": "Animated cursor",
+      "offset": 0,
+      "hex": "52 49 46 46 ?? ?? ?? ?? 41 43 4F 4E",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".anim",
+        ".iff"
+      ],
+      "description": "IFF CEL Animation",
+      "offset": 0,
+      "hex": "46 4F 52 4D ?? ?? ?? ?? 41 4E 49 4D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".arc"
+      ],
+      "description": "ARC archive file",
+      "offset": 0,
+      "hex": "1A 08",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".arc"
+      ],
+      "description": "Capcom MT Framework game data archives",
+      "offset": 0,
+      "hex": "41 52 43",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".arc",
+        ".cdx"
+      ],
+      "description": "FreeArc file",
+      "offset": 0,
+      "hex": "41 72 43",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".arj"
+      ],
+      "description": "ARJ",
+      "offset": 0,
+      "hex": "60 EA",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".asc"
+      ],
+      "description": "Armored PGP public key",
+      "offset": 0,
+      "hex": "2D 2D 2D 2D 2D 42 45 47 49 4E 20 50 47 50 20 50 55 42 4C 49 43 20 4B 45 49 20 42 4C 4F 43 4B 2D 2D 2D 2D 2D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".asf",
+        ".wma",
+        ".wmv"
+      ],
+      "description": "Advanced Systems Format",
+      "offset": 0,
+      "hex": "30 26 B2 75 8E 66 CF 11 A6 D9 00 AA 00 62 CE 6C",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".au",
+        ".snd"
+      ],
+      "description": "Au audio file format",
+      "offset": 0,
+      "hex": "2E 73 6E 64",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".avi"
+      ],
+      "description": "Audio Video Interleave video format",
+      "offset": 0,
+      "hex": "52 49 46 46 ?? ?? ?? ?? 41 56 49 20",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".avro"
+      ],
+      "description": "Apache Avro binary file format",
+      "offset": 0,
+      "hex": "4F 62 6A 01",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".bac"
+      ],
+      "description": "AmiBack Amiga Backup data file",
+      "offset": 0,
+      "hex": "42 41 43 4B 4D 49 4B 45 44 49 53 4B",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".bin"
+      ],
+      "description": "Amazon Kindle Update Package",
+      "offset": 0,
+      "hex": "53 50 30 31",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".blend"
+      ],
+      "description": "Blender File Format",
+      "offset": 0,
+      "hex": "42 4C 45 4E 44 45 52",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".bmp",
+        ".dib"
+      ],
+      "description": "BMP file, a bitmap format used mostly in the Windows world",
+      "offset": 0,
+      "hex": "42 4D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".bpg"
+      ],
+      "description": "Better Portable Graphics format",
+      "offset": 0,
+      "hex": "42 50 47 FB",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".bz2"
+      ],
+      "description": "Compressed file using Bzip2 algorithm",
+      "offset": 0,
+      "hex": "42 5A 68",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cab"
+      ],
+      "description": "InstallShield CAB Archive File",
+      "offset": 0,
+      "hex": "49 53 63 28",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cab"
+      ],
+      "description": "Microsoft Cabinet file",
+      "offset": 0,
+      "hex": "4D 53 43 46",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cda"
+      ],
+      "description": ".cda file",
+      "offset": 0,
+      "hex": "52 49 46 46 ?? ?? ?? ?? 43 44 44 41",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cdb"
+      ],
+      "description": "MikroTik WinBox Connection Database (Address Book)",
+      "offset": 0,
+      "hex": "0D F0 1D C0",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cdi"
+      ],
+      "description": "CD-i CD image file",
+      "offset": 387785,
+      "hex": "43 44 30 30 31",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".chm"
+      ],
+      "description": "MS Windows HtmlHelp Data",
+      "offset": 0,
+      "hex": "49 54 53 46 03 00 00 00 60 00 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cin"
+      ],
+      "description": "Kodak Cineon image",
+      "offset": 0,
+      "hex": "80 2A 5F D7",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".class"
+      ],
+      "description": "Java class file, Mach-O Fat Binary",
+      "offset": 0,
+      "hex": "CA FE BA BE",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cmus",
+        ".mus",
+        ".iff"
+      ],
+      "description": "IFF Musical Score",
+      "offset": 0,
+      "hex": "46 4F 52 4D ?? ?? ?? ?? 43 4D 55 53",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cnt"
+      ],
+      "description": "Windows 3.x - Windows 95 Help Contents",
+      "offset": 0,
+      "hex": "3A 42 61 73 65 20",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".com"
+      ],
+      "description": "CP/M 3 and higher with overlays",
+      "offset": 0,
+      "hex": "C9",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cpio"
+      ],
+      "description": "cpio \"new\" ASCII archive file",
+      "offset": 0,
+      "hex": "30 37 30 37 30 31",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cpio"
+      ],
+      "description": "cpio ASCII archive file with crc",
+      "offset": 0,
+      "hex": "30 37 30 37 30 32",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cpio"
+      ],
+      "description": "cpio ASCII archive file",
+      "offset": 0,
+      "hex": "30 37 30 37 30 37",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cr2"
+      ],
+      "description": "Canon RAW Format Version 2 Canon's RAW format is based on TIFF.",
+      "offset": 0,
+      "hex": "49 49 2A 00 10 00 00 00 43 52",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cr3"
+      ],
+      "description": "",
+      "offset": 0,
+      "hex": "66 74 79 70 63 72 78 43 52",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".crt",
+        ".pem"
+      ],
+      "description": "PEM encoded X.509 certificate",
+      "offset": 0,
+      "hex": "2D 2D 2D 2D 2D 42 45 47 49 4E 20 43 45 52 54 49 46 49 43 41 54 45 2D 2D 2D 2D 2D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".crt"
+      ],
+      "description": "Commodore 64 cartridge image",
+      "offset": 0,
+      "hex": "43 36 34 20 43 41 52 54 52 49 44 47 45 20 20 20",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".crx"
+      ],
+      "description": "Google Chrome extension or packaged app",
+      "offset": 0,
+      "hex": "43 72 32 34",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".csr",
+        ".pem"
+      ],
+      "description": "PEM encoded X.509 Certificate Signing Request",
+      "offset": 0,
+      "hex": "2D 2D 2D 2D 2D 42 45 47 49 4E 20 43 45 52 54 49 46 49 43 41 54 45 20 52 45 51 55 45 53 54 2D 2D 2D 2D 2D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cwk"
+      ],
+      "description": "Claris Works word processing doc",
+      "offset": 0,
+      "hex": "02 00 5A 57 52 54 00 00 00 00 00 00 00 00 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cwk"
+      ],
+      "description": "AppleWorks 5 document",
+      "offset": 0,
+      "hex": "05 07 00 00 42 4F 42 4F 05 07 00 00 00 00 00 00 00 00 00 00 00 01",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".cwk"
+      ],
+      "description": "AppleWorks 6 document",
+      "offset": 0,
+      "hex": "06 07 E1 00 42 4F 42 4F 06 07 E1 00 00 00 00 00 00 00 00 00 00 01",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".czx"
+      ],
+      "description": "Czip X encrypted archive (v4.x)",
+      "offset": 0,
+      "hex": "43 5A 50 58",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".d64"
+      ],
+      "description": "Commodore 64 1541 disk image (D64 format)",
+      "offset": 91556,
+      "hex": "A0 32 41 A0 A0 A0",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".d81"
+      ],
+      "description": "Commodore 64 1581 disk image (D81 format)",
+      "offset": 399385,
+      "hex": "A0 33 44 A0 A0",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".daa"
+      ],
+      "description": "Direct Access Archive PowerISO",
+      "offset": 0,
+      "hex": "44 41 41",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dat"
+      ],
+      "description": "Windows Files And Settings Transfer Repository See also USMT 3.0 (Win XP) and USMT 4.0 (Win 7) User Guides",
+      "offset": 0,
+      "hex": "50 4D 4F 43 43 4D 4F 43",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dat",
+        ".hiv"
+      ],
+      "description": "Windows Registry file",
+      "offset": 0,
+      "hex": "72 65 67 66",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dba"
+      ],
+      "description": "Palm Desktop To Do Archive",
+      "offset": 0,
+      "hex": "00 01 42 44",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dba"
+      ],
+      "description": "Palm Desktop Calendar Archive",
+      "offset": 0,
+      "hex": "BE BA FE CA",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dcm"
+      ],
+      "description": "DICOM Medical File Format",
+      "offset": 128,
+      "hex": "44 49 43 4D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dcr"
+      ],
+      "description": "Adobe Shockwave",
+      "offset": 0,
+      "hex": "52 49 46 58 ?? ?? ?? ?? 46 47 44 4D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dcr"
+      ],
+      "description": "Adobe Shockwave",
+      "offset": 0,
+      "hex": "58 46 49 52 ?? ?? ?? ?? 4D 44 47 46",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".deb"
+      ],
+      "description": "linux deb file",
+      "offset": 0,
+      "hex": "21 3C 61 72 63 68 3E 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dex"
+      ],
+      "description": "Dalvik Executable",
+      "offset": 0,
+      "hex": "64 65 78 0A 30 33 35 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dir",
+        ".dxr",
+        ".drx"
+      ],
+      "description": "Macromedia Director file format",
+      "offset": 0,
+      "hex": "52 49 46 58 ?? ?? ?? ?? 4D 56 39 33",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dir",
+        ".dxr",
+        ".drx"
+      ],
+      "description": "Macromedia Director file format",
+      "offset": 0,
+      "hex": "58 46 49 52 ?? ?? ?? ?? 33 39 56 4D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".djvu",
+        ".djv"
+      ],
+      "description": "DjVu document The following byte is either 55 (U) for single-page or 4D (M) for multi-page documents.",
+      "offset": 0,
+      "hex": "41 54 26 54 46 4F 52 4D ?? ?? ?? ?? 44 4A 56",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dmg"
+      ],
+      "description": "Apple Disk Image file",
+      "offset": 512,
+      "hex": "6B 6F 6C 79",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".doc"
+      ],
+      "description": "DeskMate Document file",
+      "offset": 0,
+      "hex": "0D 44 4F 43",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".doc",
+        ".xls",
+        ".ppt",
+        ".msi",
+        ".msg"
+      ],
+      "description": "Compound File Binary Format, a container format defined by Microsoft COM. It can contain the equivalent of files and directories. It is used by Windows Installer and for documents in older versions of Microsoft Office. It can be used by other programs as well that rely on the COM and OLE API's. (0xD0CF11E0 visually resembles \"DOCFILE\".)",
+      "offset": 0,
+      "hex": "D0 CF 11 E0 A1 B1 1A E1",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dpx"
+      ],
+      "description": "SMPTE DPX image",
+      "offset": 0,
+      "hex": "53 44 50 58",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dpx"
+      ],
+      "description": "SMPTE DPX image",
+      "offset": 0,
+      "hex": "58 50 44 53",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".drc"
+      ],
+      "description": "3D model compressed with Google Draco",
+      "offset": 0,
+      "hex": "44 52 41 43 4F",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".drw"
+      ],
+      "description": "Micrografx vector graphic file",
+      "offset": 0,
+      "hex": "01 FF 02 04 03 02",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dsp"
+      ],
+      "description": "Microsoft Developer Studio project file",
+      "offset": 0,
+      "hex": "23 20 4D 69 63 72 6F 73 6F 66 74 20 44 65 76 65 6C 6F 70 65 72 20 53 74 75 64 69 6F",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dss"
+      ],
+      "description": "Digital Speech Standard (Olympus, Grundig, & Phillips) v2",
+      "offset": 0,
+      "hex": "02 64 73 73",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dss"
+      ],
+      "description": "Digital Speech Standard (Olympus, Grundig, & Phillips) v3",
+      "offset": 0,
+      "hex": "03 64 73 73",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".dtd"
+      ],
+      "description": "DesignTools 2D Design file",
+      "offset": 0,
+      "hex": "07 64 74 32 64 64 74 64",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".e01"
+      ],
+      "description": "EnCase EWF version 1 format",
+      "offset": 0,
+      "hex": "45 56 46",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".e57"
+      ],
+      "description": "ASTM E57 3D file format",
+      "offset": 0,
+      "hex": "41 53 54 4D 2D 45 35 37",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".eml"
+      ],
+      "description": "Email Message var5",
+      "offset": 0,
+      "hex": "52 65 63 65 69 76 65 64 3A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".eps",
+        ".epsf"
+      ],
+      "description": "Encapsulated PostScript file version 3.0",
+      "offset": 0,
+      "hex": "25 21 50 53 2D 41 64 6F 62 65 2D 33 2E 30 20 45 50 53 46 2D 33 2E 30",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".eps",
+        ".epsf"
+      ],
+      "description": "Encapsulated PostScript file version 3.1",
+      "offset": 0,
+      "hex": "25 21 50 53 2D 41 64 6F 62 65 2D 33 2E 31 20 45 50 53 46 2D 33 2E 30",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".evt"
+      ],
+      "description": "Windows Event Viewer file format",
+      "offset": 0,
+      "hex": "4C 66 4C 65",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".evtx"
+      ],
+      "description": "Windows Event Viewer XML file format",
+      "offset": 0,
+      "hex": "45 6C 66 46 69 6C 65",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ex01"
+      ],
+      "description": "EnCase EWF version 2 format",
+      "offset": 0,
+      "hex": "45 56 46 32",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".exe",
+        ".dll",
+        ".mui",
+        ".sys",
+        ".scr",
+        ".cpl",
+        ".ocx",
+        ".ax",
+        ".iec",
+        ".ime",
+        ".rs",
+        ".tsp",
+        ".fon",
+        ".efi"
+      ],
+      "description": "DOS MZ executable and its descendants (including NE and PE)",
+      "offset": 0,
+      "hex": "4D 5A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".exe"
+      ],
+      "description": "DOS ZM executable and its descendants (rare)",
+      "offset": 0,
+      "hex": "5A 4D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".exr"
+      ],
+      "description": "OpenEXR image",
+      "offset": 0,
+      "hex": "76 2F 31 01",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ez2"
+      ],
+      "description": "Emulator Emaxsynth samples",
+      "offset": 0,
+      "hex": "45 4D 58 32",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ez3",
+        ".iso"
+      ],
+      "description": "Emulator III synth samples",
+      "offset": 0,
+      "hex": "45 4D 55 33",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".faxx",
+        ".fax",
+        ".iff"
+      ],
+      "description": "IFF Facsimile Image",
+      "offset": 0,
+      "hex": "46 4F 52 4D ?? ?? ?? ?? 46 41 58 58",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".fh8"
+      ],
+      "description": "FreeHand 8 document",
+      "offset": 0,
+      "hex": "41 47 44 33",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".fits"
+      ],
+      "description": "Flexible Image Transport System (FITS)",
+      "offset": 0,
+      "hex": "53 49 4D 50 4C 45 20 20 3D 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 54",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".flac"
+      ],
+      "description": "Free Lossless Audio Codec",
+      "offset": 0,
+      "hex": "66 4C 61 43",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".flif"
+      ],
+      "description": "Free Lossless Image Format",
+      "offset": 0,
+      "hex": "46 4C 49 46",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".flm"
+      ],
+      "description": "FL Studio Mobile Project File",
+      "offset": 0,
+      "hex": "31 30 4C 46",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".flp"
+      ],
+      "description": "FL Studio Project File",
+      "offset": 0,
+      "hex": "46 4C 68 64",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".flv"
+      ],
+      "description": "Flash Video file",
+      "offset": 0,
+      "hex": "46 4C 56",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ftxt",
+        ".iff"
+      ],
+      "description": "IFF Formatted Text",
+      "offset": 0,
+      "hex": "46 4F 52 4D ?? ?? ?? ?? 46 54 58 54",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".g64"
+      ],
+      "description": "Commodore 64 1541 disk image (G64 format)",
+      "offset": 0,
+      "hex": "47 53 52 2D 31 35 34 31",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".gif"
+      ],
+      "description": "Image file encoded in the Graphics Interchange Format (GIF)",
+      "offset": 0,
+      "hex": "47 49 46 38 37 61",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".gif"
+      ],
+      "description": "Image file encoded in the Graphics Interchange Format (GIF)",
+      "offset": 0,
+      "hex": "47 49 46 38 39 61",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".glb"
+      ],
+      "description": "Binary glTF file",
+      "offset": 0,
+      "hex": "67 6C 54 46",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".grib",
+        ".grib2"
+      ],
+      "description": "Gridded data (commonly weather observations or forecasts) in the WMO GRIB or GRIB2 format",
+      "offset": 0,
+      "hex": "47 52 49 42",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".grp"
+      ],
+      "description": "Windows 3.x Program Manager Program Group file format",
+      "offset": 0,
+      "hex": "50 4D 43 43",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".gz"
+      ],
+      "description": "GZIP compressed file",
+      "offset": 0,
+      "hex": "1F 8B",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".hazelrules"
+      ],
+      "description": "Noodlesoft Hazel",
+      "offset": 0,
+      "hex": "48 5A 4C 52 00 00 00 18",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".hdf4",
+        ".h4"
+      ],
+      "description": "Data stored in version 4 of the Hierarchical Data Format.",
+      "offset": 0,
+      "hex": "0E 03 13 01",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".hdf5",
+        ".h5"
+      ],
+      "description": "Data stored in version 5 of the Hierarchical Data Format.",
+      "offset": 0,
+      "hex": "89 48 44 46 0D 0A 1A 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".hdf5",
+        ".h5"
+      ],
+      "description": "Data stored in version 5 of the Hierarchical Data Format.",
+      "offset": 512,
+      "hex": "89 48 44 46 0D 0A 1A 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".hdf5",
+        ".h5"
+      ],
+      "description": "Data stored in version 5 of the Hierarchical Data Format.",
+      "offset": 1024,
+      "hex": "89 48 44 46 0D 0A 1A 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".hdf5",
+        ".h5"
+      ],
+      "description": "Data stored in version 5 of the Hierarchical Data Format.",
+      "offset": 2048,
+      "hex": "89 48 44 46 0D 0A 1A 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".hdr"
+      ],
+      "description": "Radiance High Dynamic Range image file",
+      "offset": 0,
+      "hex": "23 3F 52 41 44 49 41 4E 43 45 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".hdr"
+      ],
+      "description": "Header file of a .hdr/.img pair in NIfTI format, used extensively in biomedical imaging.",
+      "offset": 344,
+      "hex": "6E 69 31 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".heic"
+      ],
+      "description": "High Efficiency Image Container (HEIC)",
+      "offset": 4,
+      "hex": "66 74 79 70 68 65 69 63",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".heic"
+      ],
+      "description": "High Efficiency Image Container (HEIC)",
+      "offset": 4,
+      "hex": "66 74 79 70 6D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".heif"
+      ],
+      "description": "Apple HEIF image file",
+      "offset": 0,
+      "hex": "00 00 00 18 66 74 79 70 68 65 69 63 00 00 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".hl7"
+      ],
+      "description": "Health Level Seven (HL7) Standard for electronic data exchange [https://www.hl7.eu/HL7v2x/v25/std25/hl7.html]",
+      "offset": 0,
+      "hex": "42 53 48 7C",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".hl7"
+      ],
+      "description": "Health Level Seven (HL7) Standard for electronic data exchange [https://www.hl7.eu/HL7v2x/v25/std25/hl7.html]",
+      "offset": 0,
+      "hex": "4D 53 48 7C",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".hlp"
+      ],
+      "description": "Windows 3.x/95/98 Help file",
+      "offset": 0,
+      "hex": "3F 5F",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".hpapp",
+        ".hpprgm",
+        ".hpsettings"
+      ],
+      "description": "HP Prime graphing calculator file",
+      "offset": 0,
+      "hex": "7C 61 8A B2",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".icm"
+      ],
+      "description": "ICC profile",
+      "offset": 0,
+      "hex": "4B 43 4D 53",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".icns"
+      ],
+      "description": "Apple Icon Image format",
+      "offset": 0,
+      "hex": "69 63 6E 73",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ico"
+      ],
+      "description": "Computer icon encoded in ICO file format",
+      "offset": 0,
+      "hex": "00 00 01 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".identifier"
+      ],
+      "description": "Microsoft Zone Identifier for URL Security Zones",
+      "offset": 0,
+      "hex": "5B 5A 6F 6E 65 54 72 61 6E 73 66 65 72 5D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".idx"
+      ],
+      "description": "AmiBack Amiga Backup index file",
+      "offset": 0,
+      "hex": "49 4E 44 58",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".iff"
+      ],
+      "description": "Amiga Fantavision Movie",
+      "offset": 0,
+      "hex": "46 4F 52 4D ?? ?? ?? ?? 46 41 4E 54",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ilbm",
+        ".lbm",
+        ".ibm",
+        ".iff"
+      ],
+      "description": "IFF Interleaved Bitmap Image",
+      "offset": 0,
+      "hex": "46 4F 52 4D ?? ?? ?? ?? 49 4C 42 4D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".indd"
+      ],
+      "description": "Adobe InDesign document",
+      "offset": 0,
+      "hex": "06 06 ED F5 D8 1D 46 E5 BD 31 EF E7 FE 74 B7 1D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".iso"
+      ],
+      "description": "ISO9660 CD/DVD image file",
+      "offset": 32769,
+      "hex": "43 44 30 30 31",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".iso"
+      ],
+      "description": "ISO9660 CD/DVD image file",
+      "offset": 34817,
+      "hex": "43 44 30 30 31",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".iso"
+      ],
+      "description": "ISO9660 CD/DVD image file",
+      "offset": 36865,
+      "hex": "43 44 30 30 31",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".isz"
+      ],
+      "description": "Compressed ISO image",
+      "offset": 0,
+      "hex": "49 73 5A 21",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".journal"
+      ],
+      "description": "journald log file",
+      "offset": 0,
+      "hex": "4C 50 4B 53 48 48 52 48",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".jp2",
+        ".j2k",
+        ".jpf",
+        ".jpm",
+        ".jpg2",
+        ".j2c",
+        ".jpc",
+        ".jpx",
+        ".mj2"
+      ],
+      "description": "JPEG 2000 format",
+      "offset": 0,
+      "hex": "00 00 00 0C 6A 50 20 20 0D 0A 87 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".jp2",
+        ".j2k",
+        ".jpf",
+        ".jpm",
+        ".jpg2",
+        ".j2c",
+        ".jpc",
+        ".jpx",
+        ".mj2"
+      ],
+      "description": "JPEG 2000 format",
+      "offset": 0,
+      "hex": "FF 4F FF 51",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".jpg",
+        ".jpeg",
+        ".jfif",
+        ".jpe"
+      ],
+      "description": "JPEG image (any APPn marker; SecureVNC rule)",
+      "offset": 0,
+      "hex": "FF D8 FF",
+      "origin": "SecureVNC"
+    },
+    {
+      "extensions": [
+        ".jpg",
+        ".jpeg"
+      ],
+      "description": "JPEG raw or in the JFIF or Exif file format",
+      "offset": 0,
+      "hex": "FF D8 FF DB",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".jpg"
+      ],
+      "description": "JPEG raw or in the JFIF or Exif file format",
+      "offset": 0,
+      "hex": "FF D8 FF E0",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".jpg",
+        ".jpeg"
+      ],
+      "description": "JPEG raw or in the JFIF or Exif file format",
+      "offset": 0,
+      "hex": "FF D8 FF E0 00 10 4A 46 49 46 00 01",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".jpg",
+        ".jpeg"
+      ],
+      "description": "JPEG raw or in the JFIF or Exif file format",
+      "offset": 0,
+      "hex": "FF D8 FF E1 ?? ?? 45 78 69 66 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".jpg",
+        ".jpeg"
+      ],
+      "description": "JPEG raw or in the JFIF or Exif file format",
+      "offset": 0,
+      "hex": "FF D8 FF EE",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".jxl"
+      ],
+      "description": "Image encoded in the JPEG XL format",
+      "offset": 0,
+      "hex": "00 00 00 0C 4A 58 4C 20 0D 0A 87 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".jxl"
+      ],
+      "description": "Image encoded in the JPEG XL format",
+      "offset": 0,
+      "hex": "FF 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".kdb"
+      ],
+      "description": "KDB file",
+      "offset": 0,
+      "hex": "37 48 03 02 00 00 00 00 58 35 30 39 4B 45 59",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".key",
+        ".pem"
+      ],
+      "description": "PEM encoded X.509 PKCS#1 DSA private key",
+      "offset": 0,
+      "hex": "2D 2D 2D 2D 2D 42 45 47 49 4E 20 44 53 41 20 50 52 49 56 41 54 45 20 4B 45 59 2D 2D 2D 2D 2D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".key",
+        ".pem"
+      ],
+      "description": "PEM encoded X.509 PKCS#8 private key",
+      "offset": 0,
+      "hex": "2D 2D 2D 2D 2D 42 45 47 49 4E 20 50 52 49 56 41 54 45 20 4B 45 59 2D 2D 2D 2D 2D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".key",
+        ".pem"
+      ],
+      "description": "PEM encoded X.509 PKCS#1 RSA private key",
+      "offset": 0,
+      "hex": "2D 2D 2D 2D 2D 42 45 47 49 4E 20 52 53 41 20 50 52 49 56 41 54 45 20 4B 45 59 2D 2D 2D 2D 2D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".lep"
+      ],
+      "description": "Lepton compressed JPEG image",
+      "offset": 0,
+      "hex": "CF 84 01",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".luac"
+      ],
+      "description": "Lua bytecode",
+      "offset": 0,
+      "hex": "1B 4C 75 61",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".lz"
+      ],
+      "description": "lzip compressed file",
+      "offset": 0,
+      "hex": "4C 5A 49 50",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".lz4"
+      ],
+      "description": "LZ4 Frame Format Remark: LZ4 block format does not offer any magic bytes.",
+      "offset": 0,
+      "hex": "04 22 4D 18",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".lzfse"
+      ],
+      "description": "LZFSE - Lempel-Ziv style data compression algorithm using Finite State Entropy coding. OSS by Apple.",
+      "offset": 0,
+      "hex": "62 76 78 32",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".lzh"
+      ],
+      "description": "Lempel Ziv Huffman archive file Method 0 (No compression)",
+      "offset": 2,
+      "hex": "2D 6C 68 30 2D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".lzh"
+      ],
+      "description": "Lempel Ziv Huffman archive file Method 5 (8&nbsp;KiB sliding window)",
+      "offset": 2,
+      "hex": "2D 6C 68 35 2D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".m"
+      ],
+      "description": "M2 Archive, used by game developer M2",
+      "offset": 0,
+      "hex": "6D 64 66 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".m2p",
+        ".vob",
+        ".mpg",
+        ".mpeg"
+      ],
+      "description": "MPEG Program Stream (MPEG-1 Part 1 (essentially identical) and MPEG-2 Part 1)",
+      "offset": 0,
+      "hex": "00 00 01 BA",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".m3u",
+        ".m3u8"
+      ],
+      "description": "Multimedia playlist",
+      "offset": 0,
+      "hex": "23 45 58 54 4D 33 55",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mdb"
+      ],
+      "description": "Microsoft Access Database",
+      "offset": 0,
+      "hex": "00 01 00 00 53 74 61 6E 64 61 72 64 20 4A 65 74 20 44 42",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mgw"
+      ],
+      "description": "Nintendo Game & Watch image file",
+      "offset": 0,
+      "hex": "6D 61 69 6E 2E 62 73",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mid",
+        ".midi"
+      ],
+      "description": "MIDI sound file",
+      "offset": 0,
+      "hex": "4D 54 68 64",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mkv",
+        ".mka",
+        ".mks",
+        ".mk3d",
+        ".webm"
+      ],
+      "description": "Matroska media container, including WebM",
+      "offset": 0,
+      "hex": "1A 45 DF A3",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mlv"
+      ],
+      "description": "Magic Lantern Video file",
+      "offset": 0,
+      "hex": "4D 4C 56 49",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mmm"
+      ],
+      "description": "MacroMind Multimedia Movie or Microsoft Multimedia Movie",
+      "offset": 0,
+      "hex": "52 49 46 46 ?? ?? ?? ?? 52 4D 4D 50",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mny"
+      ],
+      "description": "Microsoft Money file",
+      "offset": 0,
+      "hex": "00 01 00 00 4D 53 49 53 41 4D 20 44 61 74 61 62 61 73 65",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mp3"
+      ],
+      "description": "MP3 file with an ID3v2 container",
+      "offset": 0,
+      "hex": "49 44 33",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mp3"
+      ],
+      "description": "MPEG-1 Layer 3 file without an ID3 tag or with an ID3v1 tag (which is appended at the end of the file)",
+      "offset": 0,
+      "hex": "FF F2",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mp3"
+      ],
+      "description": "MPEG-1 Layer 3 file without an ID3 tag or with an ID3v1 tag (which is appended at the end of the file)",
+      "offset": 0,
+      "hex": "FF F3",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mp3"
+      ],
+      "description": "MPEG-1 Layer 3 file without an ID3 tag or with an ID3v1 tag (which is appended at the end of the file)",
+      "offset": 0,
+      "hex": "FF FB",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mp4"
+      ],
+      "description": "MPEG-4 video file",
+      "offset": 4,
+      "hex": "66 74 79 70 4D 53 4E 56",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mp4"
+      ],
+      "description": "ISO Base Media file (MPEG-4)",
+      "offset": 4,
+      "hex": "66 74 79 70 69 73 6F 6D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mpg",
+        ".mpeg"
+      ],
+      "description": "MPEG-1 video and MPEG-2 video (MPEG-1 Part 2 and MPEG-2 Part 2)",
+      "offset": 0,
+      "hex": "00 00 01 B3",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mxf"
+      ],
+      "description": "Material Exchange Format file",
+      "offset": 0,
+      "hex": "06 0E 2B 34 02 05 01 01 0D 01 02 01 01 02",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".mxf"
+      ],
+      "description": "Material Exchange Format file",
+      "offset": 65535,
+      "hex": "06 0E 2B 34 02 05 01 01 0D 01 02 01 01 02",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".nes"
+      ],
+      "description": "Nintendo Entertainment System ROM file",
+      "offset": 0,
+      "hex": "4E 45 53 1A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".nii"
+      ],
+      "description": "Single file NIfTI format, used extensively in biomedical imaging.",
+      "offset": 344,
+      "hex": "6E 2B 31 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".none",
+        ".axf",
+        ".bin",
+        ".elf",
+        ".o",
+        ".out",
+        ".prx",
+        ".puff",
+        ".ko",
+        ".mod",
+        ".so"
+      ],
+      "description": "Executable and Linkable Format",
+      "offset": 0,
+      "hex": "7F 45 4C 46",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".nri"
+      ],
+      "description": "Nero CD Compilation",
+      "offset": 0,
+      "hex": "0E 4E 65 72 6F 49 53 4F",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".nui",
+        ".nup"
+      ],
+      "description": "nuru ASCII/ANSI image and palette files",
+      "offset": 0,
+      "hex": "4E 55 52 55 49 4D 47",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".nui",
+        ".nup"
+      ],
+      "description": "nuru ASCII/ANSI image and palette files",
+      "offset": 0,
+      "hex": "4E 55 52 55 50 41 4C",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".oar"
+      ],
+      "description": "OAR file archive format, where ?? is the format version.",
+      "offset": 0,
+      "hex": "4F 41 52 ??",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ogg",
+        ".oga",
+        ".ogv"
+      ],
+      "description": "Ogg, an open source media container format",
+      "offset": 0,
+      "hex": "4F 67 67 53",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".orc"
+      ],
+      "description": "Apache ORC (Optimized Row Columnar) file format",
+      "offset": 0,
+      "hex": "4F 52 43",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".otf"
+      ],
+      "description": "OpenType font",
+      "offset": 0,
+      "hex": "4F 54 54 4F",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".p00",
+        ".p02"
+      ],
+      "description": "Commodore 64 binary file (source: *.P00 format for Power64 emulator)",
+      "offset": 0,
+      "hex": "43 36 34 46 69 6C 65 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".p25",
+        ".obt"
+      ],
+      "description": "PhotoCap Object Templates",
+      "offset": 0,
+      "hex": "65 87 78 56",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pak"
+      ],
+      "description": "Capcom RE Engine game data archives",
+      "offset": 0,
+      "hex": "4B 50 4B 41",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pbm"
+      ],
+      "description": "Portable bitmap ASCII",
+      "offset": 0,
+      "hex": "50 31 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pbm"
+      ],
+      "description": "Portable bitmap binary",
+      "offset": 0,
+      "hex": "50 34 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pbt",
+        ".pdt",
+        ".pea",
+        ".peb",
+        ".pet",
+        ".pgt",
+        ".pict",
+        ".pjt",
+        ".pkt",
+        ".pmt"
+      ],
+      "description": "PhotoCap Template",
+      "offset": 0,
+      "hex": "78 56 34",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pcap"
+      ],
+      "description": "Libpcap File Format (nanosecond-resolution)",
+      "offset": 0,
+      "hex": "4D 3C B2 A1",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pcap"
+      ],
+      "description": "Libpcap File Format (nanosecond-resolution)",
+      "offset": 0,
+      "hex": "A1 B2 3C 4D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pcap"
+      ],
+      "description": "Libpcap File Format",
+      "offset": 0,
+      "hex": "A1 B2 C3 D4",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pcap"
+      ],
+      "description": "Libpcap File Format",
+      "offset": 0,
+      "hex": "D4 C3 B2 A1",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pcapng"
+      ],
+      "description": "PCAP Next Generation Dump File Format",
+      "offset": 0,
+      "hex": "0A 0D 0D 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pch"
+      ],
+      "description": "Clang pre-compiled header",
+      "offset": 0,
+      "hex": "43 50 43 48",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pcv"
+      ],
+      "description": "PhotoCap Vector",
+      "offset": 0,
+      "hex": "55 55 AA AA",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pdb"
+      ],
+      "description": "PalmPilot Database/Document File",
+      "offset": 11,
+      "hex": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pdf"
+      ],
+      "description": "PDF document",
+      "offset": 0,
+      "hex": "25 50 44 46 2D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pgm"
+      ],
+      "description": "Portable Gray Map ASCII",
+      "offset": 0,
+      "hex": "50 32 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pgm"
+      ],
+      "description": "Portable Gray Map binary",
+      "offset": 0,
+      "hex": "50 35 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pgp"
+      ],
+      "description": "PGP file",
+      "offset": 0,
+      "hex": "85 ?? ?? 03",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pic",
+        ".pif",
+        ".sea",
+        ".ytr"
+      ],
+      "description": "IBM Storyboard bitmap file Windows Program Information File Mac Stuffit Self-Extracting Archive IRIS OCR data file",
+      "offset": 0,
+      "hex": "00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pl"
+      ],
+      "description": "Interleaf PrinterLeaf / WorldView document format (now Broadvision QuickSilver)",
+      "offset": 0,
+      "hex": "D0 4F 50 53",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".plist"
+      ],
+      "description": "Binary Property List file",
+      "offset": 0,
+      "hex": "62 70 6C 69 73 74",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".png"
+      ],
+      "description": "Image encoded in the Portable Network Graphics format",
+      "offset": 0,
+      "hex": "89 50 4E 47 0D 0A 1A 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ppk"
+      ],
+      "description": "PuTTY private key file version 2",
+      "offset": 0,
+      "hex": "50 75 54 54 59 2D 55 73 65 72 2D 4B 65 79 2D 46 69 6C 65 2D 32 3A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ppk"
+      ],
+      "description": "PuTTY private key file version 3",
+      "offset": 0,
+      "hex": "50 75 54 54 59 2D 55 73 65 72 2D 4B 65 79 2D 46 69 6C 65 2D 33 3A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ppm"
+      ],
+      "description": "Portable Pixmap ASCII",
+      "offset": 0,
+      "hex": "50 33 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ppm"
+      ],
+      "description": "Portable Pixmap binary",
+      "offset": 0,
+      "hex": "50 36 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ps"
+      ],
+      "description": "PostScript document",
+      "offset": 0,
+      "hex": "25 21 50 53",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".psafe3"
+      ],
+      "description": "Password Gorilla Password Database",
+      "offset": 0,
+      "hex": "50 57 53 33",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".psd"
+      ],
+      "description": "Photoshop Document file, Adobe Photoshop's native file format",
+      "offset": 0,
+      "hex": "38 42 50 53",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pst"
+      ],
+      "description": "Microsoft Outlook Personal Storage Table file",
+      "offset": 0,
+      "hex": "21 42 44 4E",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pub"
+      ],
+      "description": "OpenSSH public key file",
+      "offset": 0,
+      "hex": "2D 2D 2D 2D 2D 42 45 47 49 4E 20 53 53 48 32 20 4B 45 59 2D 2D 2D 2D 2D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".pwrdata"
+      ],
+      "description": "SAP Power Monitor (version 1.1.0 and higher) data file",
+      "offset": 0,
+      "hex": "70 77 72 64 61 74 61",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".qcow"
+      ],
+      "description": "qcow file format",
+      "offset": 0,
+      "hex": "51 46 49",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".qcp"
+      ],
+      "description": "Qualcomm PureVoice file format",
+      "offset": 0,
+      "hex": "52 49 46 46 ?? ?? ?? ?? 51 4C 43 4D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".qoi"
+      ],
+      "description": "QOI - The “Quite OK Image Format”",
+      "offset": 0,
+      "hex": "71 6F 69 66",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".qxd"
+      ],
+      "description": "Quark Express document",
+      "offset": 0,
+      "hex": "00 00 49 49 58 50 52",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".qxd"
+      ],
+      "description": "Quark Express document",
+      "offset": 0,
+      "hex": "00 00 4D 4D 58 50 52",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".rar"
+      ],
+      "description": "Roshal ARchive compressed archive v1.50 onwards",
+      "offset": 0,
+      "hex": "52 61 72 21 1A 07 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".rar"
+      ],
+      "description": "Roshal ARchive compressed archive v5.00 onwards",
+      "offset": 0,
+      "hex": "52 61 72 21 1A 07 01 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".rbxl"
+      ],
+      "description": "Roblox place file",
+      "offset": 0,
+      "hex": "3C 72 6F 62 6C 6F 78 21",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".rc"
+      ],
+      "description": "RCFile columnar file format",
+      "offset": 0,
+      "hex": "53 45 51 36",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".rpm"
+      ],
+      "description": "RedHat Package Manager (RPM) package",
+      "offset": 0,
+      "hex": "ED AB EE DB",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".rs"
+      ],
+      "description": "QuickZip rs compressed archive",
+      "offset": 0,
+      "hex": "52 53 56 4B 44 41 54 41",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".rtf"
+      ],
+      "description": "Rich Text Format",
+      "offset": 0,
+      "hex": "7B 5C 72 74 66 31",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".sdb"
+      ],
+      "description": "Windows customized database",
+      "offset": 8,
+      "hex": "73 64 62 66",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".shb"
+      ],
+      "description": "Corel SHOW! 5.0 background",
+      "offset": 0,
+      "hex": "52 49 46 46 ?? ?? ?? ?? 73 68 62 35",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".shr"
+      ],
+      "description": "Corel SHOW! 5.0 player",
+      "offset": 0,
+      "hex": "52 49 46 46 ?? ?? ?? ?? 73 68 72 35",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".shw"
+      ],
+      "description": "Corel SHOW! 4.0",
+      "offset": 0,
+      "hex": "52 49 46 46 ?? ?? ?? ?? 73 68 77 34",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".shw"
+      ],
+      "description": "Corel SHOW! 5.0",
+      "offset": 0,
+      "hex": "52 49 46 46 ?? ?? ?? ?? 73 68 77 35",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".sib"
+      ],
+      "description": "Sibelius Music - Score file",
+      "offset": 0,
+      "hex": "0F 53 49 42 45 4C 49 55 53",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".sil"
+      ],
+      "description": "Audio compression format developed by Skype",
+      "offset": 0,
+      "hex": "23 21 53 49 4C 4B 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".skf"
+      ],
+      "description": "SkinCrafter skin file",
+      "offset": 0,
+      "hex": "07 53 4B 46",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".slob"
+      ],
+      "description": "Slob (sorted list of Object storages) is a read-only, compressed data store with dictionary-like interface",
+      "offset": 0,
+      "hex": "21 2D 31 53 4C 4F 42 1F",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".sml"
+      ],
+      "description": "Smile file",
+      "offset": 0,
+      "hex": "3A 29 0A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".smus",
+        ".smu",
+        ".mus",
+        ".iff"
+      ],
+      "description": "IFF Simple Musical Score",
+      "offset": 0,
+      "hex": "46 4F 52 4D ?? ?? ?? ?? 53 4D 55 53",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".sqlitedb",
+        ".sqlite",
+        ".db"
+      ],
+      "description": "SQLite Database",
+      "offset": 0,
+      "hex": "53 51 4C 69 74 65 20 66 6F 72 6D 61 74 20 33 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ssp"
+      ],
+      "description": "SmartSniff Packets File",
+      "offset": 0,
+      "hex": "53 4D 53 4E 46 32 30 30",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".stg"
+      ],
+      "description": "\"SEAN : Session Analysis\" Training file. Also used in compatible software \"Rpw : Rowperfect for Windows\" and \"RP3W : ROWPERFECT3 for Windows\".",
+      "offset": 0,
+      "hex": "4D 49 4C 20",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".swf"
+      ],
+      "description": "Adobe Flash .swf",
+      "offset": 0,
+      "hex": "43 57 53",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".swf"
+      ],
+      "description": "Adobe Flash .swf",
+      "offset": 0,
+      "hex": "46 57 53",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".sys"
+      ],
+      "description": "Crowdstrike Channel File",
+      "offset": 0,
+      "hex": "AA AA AA AA",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".t64"
+      ],
+      "description": "Commodore 64 tape image",
+      "offset": 0,
+      "hex": "43 36 34 20 74 61 70 65 20 69 6D 61 67 65 20 66 69 6C 65",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".tar"
+      ],
+      "description": "tar archive",
+      "offset": 257,
+      "hex": "75 73 74 61 72 00 30 30",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".tar"
+      ],
+      "description": "tar archive",
+      "offset": 257,
+      "hex": "75 73 74 61 72 20 20 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".tda"
+      ],
+      "description": "Palm Desktop Calendar Archive",
+      "offset": 0,
+      "hex": "00 01 44 54",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".tde"
+      ],
+      "description": "Tableau Datasource",
+      "offset": 0,
+      "hex": "20 02 01 62 A0 1E AB 07 02 00 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".tdef"
+      ],
+      "description": "Telegram Desktop Encrypted File",
+      "offset": 0,
+      "hex": "54 44 45 46",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".tdf$"
+      ],
+      "description": "Telegram Desktop File",
+      "offset": 0,
+      "hex": "54 44 46 24",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".tif",
+        ".tiff"
+      ],
+      "description": "Tagged Image File Format (TIFF)",
+      "offset": 0,
+      "hex": "49 49 2A 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".tif",
+        ".tiff"
+      ],
+      "description": "BigTIFF",
+      "offset": 0,
+      "hex": "49 49 2B 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".tif",
+        ".tiff"
+      ],
+      "description": "Tagged Image File Format (TIFF)",
+      "offset": 0,
+      "hex": "4D 4D 00 2A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".tif",
+        ".tiff"
+      ],
+      "description": "BigTIFF",
+      "offset": 0,
+      "hex": "4D 4D 00 2B",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".toast"
+      ],
+      "description": "Roxio Toast disc image file",
+      "offset": 0,
+      "hex": "45 52 02 00 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".toast"
+      ],
+      "description": "Roxio Toast disc image file",
+      "offset": 0,
+      "hex": "8B 45 52 02 00 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".tox"
+      ],
+      "description": "Open source portable voxel file",
+      "offset": 0,
+      "hex": "74 6F 78 33",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".trd"
+      ],
+      "description": "TrID",
+      "offset": 0,
+      "hex": "52 59 46 46 ?? ?? ?? ?? 54 52 49 44",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ts",
+        ".tsv",
+        ".tsa",
+        ".mpg",
+        ".mpeg"
+      ],
+      "description": "MPEG Transport Stream (MPEG-2 Part 1)",
+      "offset": 0,
+      "hex": "47",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ts",
+        ".tsv",
+        ".tsa",
+        ".mpg",
+        ".mpeg"
+      ],
+      "description": "MPEG Transport Stream (MPEG-2 Part 1)",
+      "offset": 188,
+      "hex": "47",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ts",
+        ".tsv",
+        ".tsa",
+        ".mpg",
+        ".mpeg"
+      ],
+      "description": "MPEG Transport Stream (MPEG-2 Part 1)",
+      "offset": 376,
+      "hex": "47",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ttf",
+        ".tte",
+        ".dfont"
+      ],
+      "description": "TrueType font",
+      "offset": 0,
+      "hex": "00 01 00 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".txt",
+        ".others"
+      ],
+      "description": "UTF-32BE byte order mark for text",
+      "offset": 0,
+      "hex": "00 00 FE FF",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".txt",
+        ".others"
+      ],
+      "description": "SCSU byte order mark for text",
+      "offset": 0,
+      "hex": "0E FE FF",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".txt",
+        ".others"
+      ],
+      "description": "UTF-8 byte order mark, commonly seen in text files.",
+      "offset": 0,
+      "hex": "EF BB BF",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".txt",
+        ".others"
+      ],
+      "description": "UTF-16BE byte order mark, commonly seen in text files.",
+      "offset": 0,
+      "hex": "FE FF",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".txt",
+        ".others"
+      ],
+      "description": "UTF-16LE byte order mark, commonly seen in text files.",
+      "offset": 0,
+      "hex": "FF FE",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".txt",
+        ".others"
+      ],
+      "description": "UTF-32LE byte order mark for text",
+      "offset": 0,
+      "hex": "FF FE 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".ucas"
+      ],
+      "description": "Unreal Engine Compressed Asset Storage file",
+      "offset": 0,
+      "hex": "8C 0A 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".utoc"
+      ],
+      "description": "Unreal Engine Table of Contents file",
+      "offset": 0,
+      "hex": "2D 3D 3D 2D 2D 3D 3D 2D 2D 3D 3D 2D 2D 3D 3D 2D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".vbe"
+      ],
+      "description": "VBScript Encoded script",
+      "offset": 0,
+      "hex": "23 40 7E 5E",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".vdi"
+      ],
+      "description": "VirtualBox Virtual Hard Disk file format",
+      "offset": 0,
+      "hex": "3C 3C 3C 20 4F 72 61 63 6C 65 20 56 4D 20 56 69 72 74 75 61 6C 42 6F 78 20 44 69 73 6B 20 49 6D 61 67 65 20 3E 3E 3E",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".vdr"
+      ],
+      "description": "VirtualDub",
+      "offset": 0,
+      "hex": "52 49 46 46 ?? ?? ?? ?? 56 44 52 4D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".vhd"
+      ],
+      "description": "Windows Virtual PC Virtual Hard Disk file format",
+      "offset": 0,
+      "hex": "63 6F 6E 65 63 74 69 78",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".vhdx"
+      ],
+      "description": "Windows Virtual PC Windows 8 Virtual Hard Disk file format",
+      "offset": 0,
+      "hex": "76 68 64 78 66 69 6C 65",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".vmdk"
+      ],
+      "description": "VMware 4 Virtual Disk description file (split disk)",
+      "offset": 0,
+      "hex": "23 20 44 69 73 6B 20 44 65 73 63 72 69 70 74 6F",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".vmdk"
+      ],
+      "description": "VMDK files",
+      "offset": 0,
+      "hex": "4B 44 4D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".voc"
+      ],
+      "description": "Creative Voice file",
+      "offset": 0,
+      "hex": "43 72 65 61 74 69 76 65 20 56 6F 69 63 65 20 46 69 6C 65 1A 1A 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".vpk"
+      ],
+      "description": "VPK file, used to store game data for some Source Engine games",
+      "offset": 0,
+      "hex": "34 12 AA 55",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".wad"
+      ],
+      "description": "internal WAD (main resource file of Doom)",
+      "offset": 0,
+      "hex": "49 57 41 44",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".wallet"
+      ],
+      "description": "MultiBit Bitcoin wallet file",
+      "offset": 0,
+      "hex": "0A 16 6F 72 67 2E 62 69 74 63 6F 69 6E 2E 70 72",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".wasm"
+      ],
+      "description": "WebAssembly binary format",
+      "offset": 0,
+      "hex": "00 61 73 6D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".wav"
+      ],
+      "description": "Waveform Audio File Format",
+      "offset": 0,
+      "hex": "52 49 46 46 ?? ?? ?? ?? 57 41 56 45",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".webp"
+      ],
+      "description": "Google WebP image file, where ?? ?? ?? ?? is the file size. More information on WebP File Header",
+      "offset": 0,
+      "hex": "52 49 46 46 ?? ?? ?? ?? 57 45 42 50",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".wim",
+        ".swm",
+        ".esd"
+      ],
+      "description": "Windows Imaging Format file",
+      "offset": 0,
+      "hex": "4D 53 57 49 4D 00 00 00 D0 00 00 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".wk1"
+      ],
+      "description": "Lotus 1-2-3 spreadsheet (v1) file",
+      "offset": 0,
+      "hex": "00 00 02 00 06 04 06 00 08 00 00 00 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".wk3"
+      ],
+      "description": "Lotus 1-2-3 spreadsheet (v3) file",
+      "offset": 0,
+      "hex": "00 00 1A 00 00 10 04 00 00 00 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".wk4",
+        ".wk5"
+      ],
+      "description": "Lotus 1-2-3 spreadsheet (v4, v5) file",
+      "offset": 0,
+      "hex": "00 00 1A 00 02 10 04 00 00 00 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".wks"
+      ],
+      "description": "DeskMate Worksheet",
+      "offset": 0,
+      "hex": "0E 57 4B 53",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".wmf"
+      ],
+      "description": "Windows Metafile",
+      "offset": 0,
+      "hex": "D7 CD C6 9A",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".woff"
+      ],
+      "description": "WOFF File Format 1.0",
+      "offset": 0,
+      "hex": "77 4F 46 46",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".woff2"
+      ],
+      "description": "WOFF File Format 2.0",
+      "offset": 0,
+      "hex": "77 4F 46 32",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".xar"
+      ],
+      "description": "eXtensible ARchive format",
+      "offset": 0,
+      "hex": "78 61 72 21",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".xcf"
+      ],
+      "description": "XCF (file format)",
+      "offset": 0,
+      "hex": "67 69 6D 70 20 78 63 66",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".xml"
+      ],
+      "description": "eXtensible Markup Language",
+      "offset": 0,
+      "hex": "00 00 00 3C 00 00 00 3F 00 00 00 78 00 00 00 6D 00 00 00 6C 00 00 00 20",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".xml"
+      ],
+      "description": "eXtensible Markup Language",
+      "offset": 0,
+      "hex": "00 3C 00 3F 00 78 00 6D 00 6C 00 20",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".xml"
+      ],
+      "description": "eXtensible Markup Language",
+      "offset": 0,
+      "hex": "3C 00 00 00 3F 00 00 00 78 00 00 00 6D 00 00 00 6C 00 00 00 20 00 00 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".xml"
+      ],
+      "description": "eXtensible Markup Language",
+      "offset": 0,
+      "hex": "3C 00 3F 00 78 00 6D 00 6C 00 20",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".xml",
+        ".or",
+        ".other",
+        ".8-bit"
+      ],
+      "description": "eXtensible Markup Language",
+      "offset": 0,
+      "hex": "3C 3F 78 6D 6C 20",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".xml"
+      ],
+      "description": "eXtensible Markup Language",
+      "offset": 0,
+      "hex": "4C 6F A7 94 93 40",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".xpm"
+      ],
+      "description": "X PixMap",
+      "offset": 0,
+      "hex": "2F 2A 20 58 50 4D 20 2A 2F",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".xz"
+      ],
+      "description": "XZ compression utility using LZMA2 compression",
+      "offset": 0,
+      "hex": "FD 37 7A 58 5A 00",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".yuvn",
+        ".yuv",
+        ".iff"
+      ],
+      "description": "IFF YUV Image",
+      "offset": 0,
+      "hex": "46 4F 52 4D ?? ?? ?? ?? 59 55 56 4E",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".z"
+      ],
+      "description": "compressed file (often tar zip) using Lempel-Ziv-Welch algorithm",
+      "offset": 0,
+      "hex": "1F 9D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".z"
+      ],
+      "description": "Compressed file (often tar zip) using LZH algorithm",
+      "offset": 0,
+      "hex": "1F A0",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".zip",
+        ".aar",
+        ".apk",
+        ".docx",
+        ".epub",
+        ".ipa",
+        ".jar",
+        ".kmz",
+        ".maff",
+        ".msix",
+        ".odp",
+        ".ods",
+        ".odt",
+        ".pk3",
+        ".pk4",
+        ".pptx",
+        ".usdz",
+        ".vsdx",
+        ".xlsx",
+        ".xpi",
+        ".whl"
+      ],
+      "description": "zip file format and formats based on it, such as EPUB, JAR, ODF, OOXML",
+      "offset": 0,
+      "hex": "50 4B 03 04",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".zip",
+        ".aar",
+        ".apk",
+        ".docx",
+        ".epub",
+        ".ipa",
+        ".jar",
+        ".kmz",
+        ".maff",
+        ".msix",
+        ".odp",
+        ".ods",
+        ".odt",
+        ".pk3",
+        ".pk4",
+        ".pptx",
+        ".usdz",
+        ".vsdx",
+        ".xlsx",
+        ".xpi",
+        ".whl"
+      ],
+      "description": "zip file format and formats based on it, such as EPUB, JAR, ODF, OOXML",
+      "offset": 0,
+      "hex": "50 4B 05 06",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".zip",
+        ".aar",
+        ".apk",
+        ".docx",
+        ".epub",
+        ".ipa",
+        ".jar",
+        ".kmz",
+        ".maff",
+        ".msix",
+        ".odp",
+        ".ods",
+        ".odt",
+        ".pk3",
+        ".pk4",
+        ".pptx",
+        ".usdz",
+        ".vsdx",
+        ".xlsx",
+        ".xpi",
+        ".whl"
+      ],
+      "description": "zip file format and formats based on it, such as EPUB, JAR, ODF, OOXML",
+      "offset": 0,
+      "hex": "50 4B 07 08",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".zlib"
+      ],
+      "description": "No Compression (no preset dictionary)",
+      "offset": 0,
+      "hex": "78 01",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".zlib"
+      ],
+      "description": "No Compression (with preset dictionary)",
+      "offset": 0,
+      "hex": "78 20",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".zlib"
+      ],
+      "description": "Best speed (no preset dictionary)",
+      "offset": 0,
+      "hex": "78 5E",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".zlib"
+      ],
+      "description": "Best speed (with preset dictionary)",
+      "offset": 0,
+      "hex": "78 7D",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".zlib"
+      ],
+      "description": "Default Compression (no preset dictionary)",
+      "offset": 0,
+      "hex": "78 9C",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".zlib"
+      ],
+      "description": "Default Compression (with preset dictionary)",
+      "offset": 0,
+      "hex": "78 BB",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".zlib"
+      ],
+      "description": "Best Compression (no preset dictionary)",
+      "offset": 0,
+      "hex": "78 DA",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".zlib"
+      ],
+      "description": "Best Compression (with preset dictionary)",
+      "offset": 0,
+      "hex": "78 F9",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".zoo"
+      ],
+      "description": "Zoo (file format)",
+      "offset": 0,
+      "hex": "5A 4F 4F",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".zst"
+      ],
+      "description": "Zstandard compress",
+      "offset": 0,
+      "hex": "28 B5 2F FD",
+      "origin": "Wikipedia"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+﻿LIBRARY "setup-helper"
+
+EXPORTS
+
+AllowSas
+WarnIfNoTls13
+CreateAccessGroups
+SetRfbPassword
+SetControlPassword
+SetViewOnlyPassword

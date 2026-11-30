@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Include>
+  <?define ProductNameStub='SecureVNC' ?>
+  <?define Language='1033' ?>
+  <?define Codepage='1252' ?>
+  <?define StartProductVersion='0.9.0' ?> <!-- Earlest version that can be upgraded by this installer -->
+  <!-- WARNING! If Version number increase is forget in a release
+       then the installer will
+       install the SecureVNC product parallelly with the same version and
+       the same name -->
+  <?ifndef SERVER_FREE ?>
+    <?define Version='!(bind.FileVersion.tvnserverEXE)' ?>
+  <?else?>
+    <?ifndef VIEWER_FREE ?>
+      <?define Version='!(bind.FileVersion.viewerEXE)' ?>
+    <?endif?>
+  <?endif?>
+  <?define Manufacturer='SecureVNC' ?>
+
+  <!-- tightvnc2019.sln builds into Release\x86 and Release\x64 of the build
+       folder outside the source tree (Directory.Build.props; make-msi.bat
+       passes it as BuildRoot). Both installers need the 32-bit hooks from
+       the x86 build. -->
+  <?define SrcFolder = "..\" ?>
+  <?ifndef BuildRoot ?>
+    <?define BuildRoot = "..\..\SecureVNC-build" ?>
+  <?endif?>
+  <?define Bin32Folder = "$(var.BuildRoot)\Release\x86" ?>
+
+  <!-- This name must be synchronized to the source code name -->
+  <?define AllUsersProgramDataFolderName = "$(var.ProductNameStub)"?>
+
+  <!-- SecureVNC's own product family (from version 1.0). -->
+  <?define UpgradeCode='A072F93A-89B2-4D3D-B1C4-165876BB1F86' ?>
+  <!-- TightVNC's (and of this code's builds released as TightVNC 2.9.x):
+       installing SecureVNC removes any such installation, whatever its
+       version; settings, known hosts and certificates are taken over. -->
+  <?define TightVncUpgradeCode='B1F272B0-5B47-46f0-9AF2-705E64EB1A69' ?>
+  <?define ProductName = "$(var.ProductNameStub)" ?>
+  
+  <?if $(var.Platform) = x64 ?>
+    <?define ProductId = '*' ?>
+    <?define Win64 = "yes" ?>
+    <?define PlatformProgramFilesFolder = "ProgramFiles64Folder" ?>
+    <?define BinFolder = "$(var.BuildRoot)\Release\x64" ?>
+    <?define AddonBinFolder = "files64" ?>
+  <?else ?>
+    <?define ProductId = '*' ?>
+    <?define Win64 = "no" ?>
+    <?define PlatformProgramFilesFolder = "ProgramFilesFolder" ?>
+    <?define BinFolder = "$(var.Bin32Folder)" ?>
+    <?define AddonBinFolder = "files32" ?>
+  <?endif ?>
+</Include>

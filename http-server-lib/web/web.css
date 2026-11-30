@@ -1,0 +1,344 @@
+:root {
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --text: #1f2328;
+  --muted: #59636e;
+  --border: #d0d7de;
+  --accent: #1f6feb;
+  --accent-text: #ffffff;
+  --error-bg: #ffebe9;
+  --error-text: #82071e;
+  --toolbar: #24292f;
+  --toolbar-text: #f6f8fa;
+  --screen: #101317;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --text: #e6edf3;
+    --muted: #9198a1;
+    --border: #30363d;
+    --accent: #2f81f7;
+    --error-bg: #3d1214;
+    --error-text: #ffa198;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font: 15px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.hidden { display: none !important; }
+
+/* Logon page */
+
+body.logon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  padding: 28px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.card h1 {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.card label {
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card input {
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.card input:focus, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.card button {
+  margin-top: 18px;
+  padding: 9px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.error {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  color: var(--error-text);
+  background: var(--error-bg);
+  border-radius: 6px;
+}
+
+.hint {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Viewer page */
+
+body.viewer {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--screen);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  color: var(--toolbar-text);
+  background: var(--toolbar);
+  font-size: 13px;
+}
+
+.toolbar .brand { font-weight: 600; }
+
+.toolbar .recording {
+  padding: 2px 8px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #cf222e;
+  border-radius: 4px;
+}
+.toolbar .spacer { flex: 1; }
+.toolbar .user { opacity: 0.8; }
+.toolbar form { margin: 0; }
+
+.toolbar button {
+  padding: 4px 10px;
+  font: inherit;
+  color: var(--toolbar-text);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.toolbar button:hover { background: rgba(255, 255, 255, 0.12); }
+.toolbar button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.2); }
+.toolbar button:disabled { opacity: 0.45; cursor: default; background: transparent; }
+
+#screen {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  outline: none;
+}
+
+#screen.fit {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Shows the part of the screen chosen (one monitor, or all of them). */
+#view {
+  flex: none;
+  overflow: hidden;
+}
+
+#canvas {
+  display: block;
+  image-rendering: auto;
+}
+
+/* Monitor buttons ("All monitors", then one per monitor) and zoom (-, level, +). */
+.toolbar .monitors, .toolbar .zoom { display: inline-flex; }
+.toolbar .monitors.hidden { display: none; }
+.toolbar .monitors button, .toolbar .zoom button { border-radius: 0; margin-left: -1px; min-width: 2.2em; }
+.toolbar .monitors button:first-child, .toolbar .zoom button:first-child { border-radius: 5px 0 0 5px; margin-left: 0; }
+.toolbar .monitors button:last-child, .toolbar .zoom button:last-child { border-radius: 0 5px 5px 0; }
+.toolbar .monitors button[aria-pressed="true"] { font-weight: 600; }
+.toolbar .zoom #zoom-level { min-width: 3.6em; font-variant-numeric: tabular-nums; }
+
+#screen.actual #canvas { image-rendering: pixelated; }
+
+.message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--toolbar-text);
+  background: rgba(16, 19, 23, 0.85);
+  text-align: center;
+  padding: 16px;
+}
+
+.message button {
+  padding: 8px 18px;
+  font: inherit;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Share session dialog */
+
+#share-dialog, #files-dialog {
+  width: min(520px, calc(100vw - 32px));
+  padding: 20px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+#share-dialog::backdrop, #files-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+
+#share-dialog h2, #files-dialog h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#share-dialog p, #files-dialog p { margin: 0 0 14px; }
+
+.share-link {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.share-link input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 9px;
+  font: 13px ui-monospace, Consolas, monospace;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.share-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+#share-dialog button, #files-dialog button {
+  padding: 7px 14px;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#share-dialog button.primary, #files-dialog button.primary {
+  color: var(--accent-text);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+#share-dialog button.danger, #files-dialog button.danger { color: var(--error-text); }
+
+/* File transfer dialog */
+
+#files-dialog { width: min(640px, calc(100vw - 32px)); }
+#files-dialog button:disabled { opacity: 0.45; cursor: default; }
+
+.files-path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#files-location {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 13px ui-monospace, Consolas, monospace;
+}
+
+#files-list {
+  height: 280px;
+  margin: 0 0 12px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+#files-list li {
+  display: flex;
+  gap: 12px;
+  padding: 5px 9px;
+  cursor: pointer;
+  user-select: none;
+}
+
+#files-list li .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#files-list li.folder .name { font-weight: 600; }
+#files-list li .size { opacity: 0.7; font-variant-numeric: tabular-nums; }
+#files-list li:hover { background: rgba(127, 127, 127, 0.12); }
+#files-list li[aria-selected="true"] { color: var(--accent-text); background: var(--accent); }
+
+.files-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.files-progress progress { flex: 1; }
+#files-status { min-height: 1.4em; }
+#files-status.error { color: var(--error-text); }
+
+/* SecureVNC shield next to the product name */
+img.logo { vertical-align: -0.2em; margin-right: 0.35em; }
+h1 img.logo { vertical-align: -0.25em; }

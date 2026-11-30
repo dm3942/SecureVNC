@@ -1,0 +1,2 @@
+a851be8e665a3d4a6c423f664e823f6c6e6e60d392bea1ba14251b4b1e3080e8  securevnc-1.6.0-setup-32bit.msi
+5c910b3217f6cae1909837019024dd33f38abc265aba11c185db0ed47cf486db  securevnc-1.6.0-setup-64bit.msi

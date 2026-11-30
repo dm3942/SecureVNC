@@ -1,0 +1,4 @@
+LIBRARY SecureVNCTls12
+EXPORTS
+  SecureVncTls12InterfaceVersion
+  SecureVncAcquireTls12Credentials

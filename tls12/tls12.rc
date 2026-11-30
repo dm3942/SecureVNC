@@ -1,0 +1,32 @@
+// SecureVNCTls12.dll resources: the version.
+
+#include <windows.h>
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,6,0,0
+ PRODUCTVERSION 1,6,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904e2"
+        BEGIN
+            VALUE "CompanyName", "SecureVNC"
+            VALUE "FileDescription", "SecureVNC Server TLS 1.2 support (Windows without TLS 1.3 only)"
+            VALUE "FileVersion", "1, 6, 0, 0"
+            VALUE "InternalName", "SecureVNCTls12"
+            VALUE "LegalCopyright", "Copyright (C) 2023 GlavSoft LLC. Modifications (C) 2026 SecureVNC project contributors, github.com/dm3942/SecureVNC"
+            VALUE "OriginalFilename", "SecureVNCTls12.dll"
+            VALUE "ProductName", "SecureVNC"
+            VALUE "ProductVersion", "1, 6, 0, 0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1250
+    END
+END
