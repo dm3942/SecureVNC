@@ -1,7 +1,8 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"
      xmlns:fire="http://schemas.microsoft.com/wix/FirewallExtension"
-     xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
+     xmlns:util="http://schemas.microsoft.com/wix/UtilExtension"
+     xmlns:iis="http://schemas.microsoft.com/wix/IIsExtension">
   <Fragment>
     <?include product_definitions.wxi?>
 
@@ -128,7 +129,26 @@
       <?endif?>
       <!-- The viewer needs no firewall exception: it no longer listens for
            reverse connections. -->
+
+      <!-- SecureVNC Root CA, the root of the certificate SecureVNC's programs
+           and installers are signed with, in the computer's Trusted Root
+           Certification Authorities store, so Windows shows them as signed
+           by "SecureVNC Project". The root may only be used for code signing
+           (its extended key usage), not for web sites. Removed again on
+           uninstall. INSTALL_ROOT_CA=0 (or unticking it in setup) skips it.
+           The certificate is docs\pki\SecureVNC-Root-CA.crt, also published
+           at https://dm3942.github.io/SecureVNC/pki/. WixIIsExtension does
+           the store work; nothing else in it (IIS) is used. -->
+      <Component Id='CodeSigningRootCA' Guid='{C32897DC-4A7C-453E-8F40-4710B4133BD1}'>
+        <iis:Certificate Id='SecureVncRootCA' Name='SecureVNC Root CA'
+                         StoreLocation='localMachine' StoreName='root'
+                         BinaryKey='SecureVncRootCABin' Request='no' Overwrite='yes' />
+        <RegistryValue Root='HKLM' Key='Software\[Manufacturer]\Installer' Name='RootCAInstalled'
+                       Type='integer' Value='1' KeyPath='yes' />
+        <Condition> INSTALL_ROOT_CA = 1 </Condition>
+      </Component>
     </DirectoryRef>
+    <Binary Id='SecureVncRootCABin' SourceFile='$(var.SrcFolder)\docs\pki\SecureVNC-Root-CA.crt' />
 
     <DirectoryRef Id="ProgramMenuDir" DiskId="1">
       <Component Id="ProgramMenuDir" Guid="CE57B8CF-448C-48c4-ADBA-171079F714C9">

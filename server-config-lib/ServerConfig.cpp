@@ -42,6 +42,7 @@ ServerConfig::ServerConfig()
   m_allowSessionSharing(true),
   m_webAllowTls12(false),
   m_webWindowsAccountsOnly(true),
+  m_webRequireTotp(false),
   m_shareLinkEndsWithSession(true),
   m_shareLinkExpiryMinutes(DEFAULT_SHARE_LINK_EXPIRY_MINUTES),
   m_shareMaxViewers(1),
@@ -225,6 +226,7 @@ output->writeInt8(m_grabTransparentWindows ? 1 : 0);
   output->writeUInt32(m_shareLinkExpiryMinutes);
   output->writeUInt32(m_shareMaxViewers);
   output->writeUInt32(m_groupMembershipCheckHours);
+  output->writeInt8(m_webRequireTotp ? 1 : 0);
 }
 
 void ServerConfig::deserialize(DataInputStream *input)
@@ -323,6 +325,7 @@ void ServerConfig::deserialize(DataInputStream *input)
   m_shareLinkExpiryMinutes = input->readUInt32();
   m_shareMaxViewers = input->readUInt32();
   m_groupMembershipCheckHours = input->readUInt32();
+  m_webRequireTotp = input->readInt8() == 1;
 }
 
 bool ServerConfig::getShowTrayIconFlag()
@@ -749,6 +752,18 @@ void ServerConfig::setWebWindowsAccountsOnly(bool only)
 {
   AutoLock lock(&m_objectCS);
   m_webWindowsAccountsOnly = only;
+}
+
+bool ServerConfig::isWebTotpRequired()
+{
+  AutoLock lock(&m_objectCS);
+  return m_webRequireTotp;
+}
+
+void ServerConfig::requireWebTotp(bool required)
+{
+  AutoLock lock(&m_objectCS);
+  m_webRequireTotp = required;
 }
 
 bool ServerConfig::isShareLinkEndingWithSession()

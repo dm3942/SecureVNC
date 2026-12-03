@@ -380,6 +380,7 @@
     <ClCompile Include="PortMappingRect.cpp" />
     <ClCompile Include="RegistrySecurityAttributes.cpp" />
     <ClCompile Include="ServerConfig.cpp" />
+    <ClCompile Include="WebTotp.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ConfigReloadListener.h" />
@@ -392,6 +393,7 @@
     <ClInclude Include="PortMappingRect.h" />
     <ClInclude Include="RegistrySecurityAttributes.h" />
     <ClInclude Include="ServerConfig.h" />
+    <ClInclude Include="WebTotp.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

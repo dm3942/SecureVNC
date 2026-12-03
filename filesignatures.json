@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "source": "https://en.wikipedia.org/wiki/List_of_file_signatures",
-  "sourceRevision": 1376244657,
-  "sourceRevisionUtc": "2026-09-23T00:38:07Z",
-  "retrievedUtc": "2026-11-09T01:52:23Z",
+  "sourceRevision": 1389046349,
+  "sourceRevisionUtc": "2026-12-01T13:55:19Z",
+  "retrievedUtc": "2026-12-03T14:41:58Z",
   "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Derived from the Wikipedia article above; redistributions of this file must keep this attribution and licence.",
   "notes": "hex: space-separated bytes, '??' matches any byte. offset: bytes from the start of the file. A file passes if any signature listed for its extension matches. textTypes have no signature and must be readable text from byte 0. origin: 'Wikipedia' rows come from the article; 'SecureVNC' rows are product rules added on top.",
   "textTypes": [
@@ -297,6 +297,15 @@
       "description": "Compressed file using Bzip2 algorithm",
       "offset": 0,
       "hex": "42 5A 68",
+      "origin": "Wikipedia"
+    },
+    {
+      "extensions": [
+        ".bz3"
+      ],
+      "description": "Compressed file using the Bzip3 algorithm",
+      "offset": 0,
+      "hex": "42 5A 33 76 31",
       "origin": "Wikipedia"
     },
     {

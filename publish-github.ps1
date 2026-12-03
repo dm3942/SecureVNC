@@ -22,7 +22,14 @@
   are copied from ..\SecureVNC-build\msi to binaries\msi\, with
   binaries\msi\SHA256SUMS.txt. Older MSIs in binaries\msi\ are removed, so
   GitHub shows only the latest; earlier ones stay in the history. The script
-  stops if either MSI is missing or its ProductVersion does not match.
+  stops if either MSI is missing, its ProductVersion does not match, or it
+  isn't signed with the SecureVNC code signing certificate (checked with
+  signing\Sign-SecureVNCFiles.ps1 -VerifyOnly; build-release.ps1 signs).
+
+  docs/pki (the public code signing certificates and CRL) is published with
+  the source; GitHub Pages serves it at https://dm3942.github.io/SecureVNC/pki/.
+  Private keys are never published: .gitignore keeps them out, and the check
+  below stops on any key file.
 
   Pushing opens the Git Credential Manager sign-in the first time.
 
@@ -88,7 +95,10 @@ $AllowedBinaries = @(
   'tvnviewer/cmdline-help.docx',
   'docs/security/*.pdf',
   'docs/security/*.docx',
-  'binaries/msi/*.msi'
+  'binaries/msi/*.msi',
+  # Public code signing certificates (no keys), served by GitHub Pages.
+  'docs/pki/SecureVNC-Root-CA.crt',
+  'docs/pki/SecureVNC-Code-Signing.crt'
 )
 function Test-Allowed([string]$path) {
   foreach ($pattern in $AllowedBinaries) { if ($path -like $pattern) { return $true } }
@@ -195,6 +205,13 @@ if (-not $NoMsi) {
     if ($productVersion -ne "$msiVer.0" -and $productVersion -ne $msiVer) {
       throw "$name has ProductVersion $productVersion, not $msiVer. Rebuild it."
     }
+  }
+  # Only signed installers go out (build-release.ps1 signs them).
+  $verify = Join-Path $SourceDir 'signing\Sign-SecureVNCFiles.ps1'
+  try {
+    & $verify -Path ($msiNames | ForEach-Object { Join-Path $MsiDir $_ }) -VerifyOnly
+  } catch {
+    throw "The installers are not properly signed. Build them with build-release.ps1.`n$_"
   }
   if (-not (Test-Path -LiteralPath $target)) { New-Item -ItemType Directory -Path $target | Out-Null }
   # Only the latest installers on GitHub; older ones stay in the history.

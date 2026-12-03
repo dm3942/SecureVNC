@@ -21,7 +21,8 @@ Compared with the baseline, SecureVNC has:
   to TLS 1.2 on older Windows only: the server's TLS 1.2 code is in
   `SecureVNCTls12.dll`, installed and loaded only on Windows without TLS 1.3);
   nothing is ever sent unencrypted;
-- an HTTPS web viewer with single-file transfer;
+- an HTTPS web viewer with single-file transfer, and optional authenticator
+  app codes (TOTP) for its logons;
 - session recording and session sharing;
 - saved credentials tied to one computer;
 - CA-issued server certificates;
@@ -206,6 +207,19 @@ make-msi.bat securevnc-X.Y.Z-setup-32bit securevnc-X.Y.Z-setup-64bit
 The version number is set in each program's `.rc` file (`FILEVERSION`) and
 recorded in [CHANGELOG.md](CHANGELOG.md).
 
+### Signed release builds
+
+Releases are code signed. `build-release.ps1` does all of the above and signs
+as it goes: it builds x64 and x86, signs the programs, builds the two MSIs,
+signs them (SHA-256, DigiCert timestamp) and checks every signature. It needs
+the SecureVNC code signing certificate in the signing computer's certificate
+store; see [signing/README.md](signing/README.md). The public certificates are
+in [docs/pki](docs/pki) and at <https://dm3942.github.io/SecureVNC/pki/>.
+
+```powershell
+.\build-release.ps1
+```
+
 Note from the chenall fork this is based on: the server reads its settings
 from a `SecureVNC.ini` next to `SecureVNC.exe` if there is one, otherwise from
 the registry.
@@ -271,6 +285,19 @@ The web viewer rule is added only together with the server rule. Example:
 
     msiexec /i securevnc-1.6.0-setup-64bit.msi SERVER_FIREWALL_SCOPE=10.1.5.0/24 WEB_FIREWALL_SCOPE=10.1.5.20
 
+# Installer code signing root
+
+SecureVNC's programs and installers are signed by *SecureVNC Project*, a
+certificate from the SecureVNC Root CA. The installer adds that root
+certificate to the computer's Trusted Root Certification Authorities store, so
+Windows shows the publisher, and removes it on uninstall. The root may only
+vouch for code signing, not for web sites. To skip it, untick "Trust programs
+signed by SecureVNC" in setup, or install with `INSTALL_ROOT_CA=0`:
+
+    msiexec /i securevnc-1.6.0-setup-64bit.msi /qn INSTALL_ROOT_CA=0
+
+Fingerprints and the certificate files: [docs/pki](docs/pki/index.md).
+
 # Software Bill of Materials (SBOM)
 
 Components built into the SecureVNC 1.6.0 binaries and installers (`SecureVNC.exe`,
@@ -286,7 +313,7 @@ TLS 1.3 only), `setup-helper.dll`, the MSI packages):
 | X11 keysym definitions | keysymdef.h /main/28 (1998) | The Open Group | X11 (MIT-style) | `rfb/keysymdef.h` | server, viewer |
 | MD5 (RFC 1321 reference, C++ port by Frank Thilo) | â€” | RSA Data Security, Inc. | RSA MD5 licence | `util/md5.*` | file transfer checksums (not used for security) |
 | Mirage driver escape codes | 2003â€“2010 | DemoForge, LLC | copyright notice only | `desktop/DisplayEsc.h` | server (optional mirror driver) |
-| WiX Toolset custom actions (WixUtilExtension, WixFirewallExtension) | 3.14.1 | .NET Foundation / WiX Toolset | MS-RL | embedded in the MSI at build time | installer |
+| WiX Toolset custom actions (WixUtilExtension, WixFirewallExtension, WixIIsExtension for the root certificate) | 3.14.1 | .NET Foundation / WiX Toolset | MS-RL | embedded in the MSI at build time | installer |
 
 Web viewer (`http-server-lib/web`): no third-party code; it is served by the
 server from `WebContent.cpp` and loads nothing from other sites.

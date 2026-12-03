@@ -75,6 +75,19 @@ BOOL WebAccessConfigDialog::onCommand(UINT controlID, UINT notificationID)
     case IDC_SHARE_ENDS_WITH_SESSION:
       onChange();
       break;
+    case IDC_WEB_REQUIRE_TOTP:
+      if (m_requireTotp.isChecked() && WebTotpUsersDialog::countAccounts() == 0) {
+        MessageBox(m_ctrlThis.getWindow(),
+                   _T("Nobody has an authenticator app yet, so nobody could log on to Web ")
+                   _T("Access.\n\nClick Authenticators... to set one up for each person ")
+                   _T("who uses Web Access."),
+                   _T("SecureVNC Web Access"), MB_OK | MB_ICONINFORMATION);
+      }
+      onChange();
+      break;
+    case IDC_WEB_TOTP_USERS:
+      m_totpUsersDialog.showModal();
+      break;
     case IDC_ACCEPT_HTTP_CONNECTIONS:
     case IDC_WEB_CERT_SELF_SIGNED:
     case IDC_WEB_CERT_STORE:
@@ -124,6 +137,14 @@ bool WebAccessConfigDialog::validateInput()
   if (!m_acceptHttpConnections.isChecked()) {
     return true;
   }
+  if (m_requireTotp.isChecked() && WebTotpUsersDialog::countAccounts() == 0) {
+    MessageBox(m_ctrlThis.getWindow(),
+               _T("Authenticator codes are required, but nobody has an authenticator app, ")
+               _T("so nobody could log on to Web Access.\n\nClick Authenticators... to set ")
+               _T("one up, or clear \"Also require a code from an authenticator app\"."),
+               _T("SecureVNC Web Access"), MB_OK | MB_ICONWARNING);
+    return false;
+  }
   if (!CommonInputValidation::validatePort(&m_httpPort)) {
     return false;
   }
@@ -172,6 +193,7 @@ void WebAccessConfigDialog::updateUI()
   m_httpPort.setSignedInt(m_config->getHttpPort());
   m_allowSessionSharing.check(m_config->isSessionSharingAllowed());
   m_allowTls12.check(m_config->isWebTls12Allowed());
+  m_requireTotp.check(m_config->isWebTotpRequired());
   m_shareEndsWithSession.check(m_config->isShareLinkEndingWithSession());
   m_shareExpiryMinutes.setUnsignedInt(m_config->getShareLinkExpiryMinutes());
   m_shareMaxViewers.setUnsignedInt(m_config->getShareMaxViewers());
@@ -250,6 +272,7 @@ void WebAccessConfigDialog::apply()
   }
   m_config->allowSessionSharing(m_allowSessionSharing.isChecked());
   m_config->allowWebTls12(m_allowTls12.isChecked());
+  m_config->requireWebTotp(m_requireTotp.isChecked());
   // VNC passwords are no longer supported.
   m_config->setWebWindowsAccountsOnly(true);
   m_config->setShareLinkEndsWithSession(m_shareEndsWithSession.isChecked());
@@ -282,6 +305,9 @@ void WebAccessConfigDialog::initControls()
   m_copyUrlButton.setWindow(GetDlgItem(hwnd, IDC_WEB_URL_COPY));
   m_allowSessionSharing.setWindow(GetDlgItem(hwnd, IDC_ALLOW_SESSION_SHARING));
   m_allowTls12.setWindow(GetDlgItem(hwnd, IDC_WEB_ALLOW_TLS12));
+  m_requireTotp.setWindow(GetDlgItem(hwnd, IDC_WEB_REQUIRE_TOTP));
+  m_totpUsersButton.setWindow(GetDlgItem(hwnd, IDC_WEB_TOTP_USERS));
+  m_totpUsersDialog.setParent(&m_ctrlThis);
   m_shareEndsWithSession.setWindow(GetDlgItem(hwnd, IDC_SHARE_ENDS_WITH_SESSION));
   m_shareExpiryMinutes.setWindow(GetDlgItem(hwnd, IDC_SHARE_EXPIRY_MINUTES));
   m_shareMaxViewers.setWindow(GetDlgItem(hwnd, IDC_SHARE_MAX_VIEWERS));
@@ -309,6 +335,8 @@ void WebAccessConfigDialog::updateControlDependencies()
   m_shareExpiryMinutes.setEnabled(sharing);
   m_shareMaxViewers.setEnabled(sharing);
   m_allowTls12.setEnabled(enabled && !Environment::isTls13Supported());
+  m_requireTotp.setEnabled(enabled);
+  m_totpUsersButton.setEnabled(enabled);
   m_httpPortSpin.setEnabled(enabled);
   m_selfSigned.setEnabled(enabled);
   m_storeCertificate.setEnabled(enabled);

@@ -31,6 +31,7 @@
 #include "gui/TextBox.h"
 #include "gui/CheckBox.h"
 #include "gui/SpinControl.h"
+#include "WebTotpDialogs.h"
 
 //
 // "Web Access" tab: HTTPS access for HTML5 browsers and its certificate.
@@ -90,6 +91,9 @@ protected:
   Control m_copyUrlButton;
   CheckBox m_allowSessionSharing;
   CheckBox m_allowTls12;
+  CheckBox m_requireTotp;
+  Control m_totpUsersButton;
+  WebTotpUsersDialog m_totpUsersDialog;
   CheckBox m_shareEndsWithSession;
   TextBox m_shareExpiryMinutes;
   TextBox m_shareMaxViewers;

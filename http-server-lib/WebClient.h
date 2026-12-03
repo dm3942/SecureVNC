@@ -71,10 +71,12 @@ private:
   void handleWebSocket(const Request *request);
 
   // Checks the user name and password with the server's logon rules.
+  // "code" is the authenticator code (TOTP), when the server asks for one.
   bool checkLogon(const std::wstring &user, const std::wstring &password,
-                  WebServer::Session *session, std::string *reason);
+                  const std::string &code, WebServer::Session *session, std::string *reason);
   bool checkWindowsLogon(const std::wstring &user, const std::wstring &password,
-                         WebServer::Session *session, std::string *reason);
+                         const std::string &code, WebServer::Session *session,
+                         std::string *reason);
   bool checkVncPassword(const std::wstring &password, WebServer::Session *session);
 
   bool getSession(const Request *request, std::string *token,

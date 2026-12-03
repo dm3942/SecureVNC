@@ -409,6 +409,8 @@
     <ClCompile Include="UIDataAccess.cpp" />
     <ClCompile Include="WindowsAuthConfigDialog.cpp" />
     <ClCompile Include="WebAccessConfigDialog.cpp" />
+    <ClCompile Include="WebTotpDialogs.cpp" />
+    <ClCompile Include="QrCode.cpp" />
     <ClCompile Include="RecordingConfigDialog.cpp" />
     <ClCompile Include="ShareProxyConfigDialog.cpp" />
     <ClCompile Include="FileTransferTypesDialog.cpp" />
@@ -428,6 +430,8 @@
     <ClInclude Include="UIDataAccess.h" />
     <ClInclude Include="WindowsAuthConfigDialog.h" />
     <ClInclude Include="WebAccessConfigDialog.h" />
+    <ClInclude Include="WebTotpDialogs.h" />
+    <ClInclude Include="QrCode.h" />
     <ClInclude Include="RecordingConfigDialog.h" />
     <ClInclude Include="ShareProxyConfigDialog.h" />
     <ClInclude Include="FileTransferTypesDialog.h" />

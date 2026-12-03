@@ -358,3 +358,18 @@ Release
 *.wixobj
 *.wixpdb
 *.running-old
+
+# Code signing private keys and their backups: never in the repository. The
+# keys live in the signing computer's certificate store and in an encrypted
+# backup made by ..\SecureVNC-pki (see signing/README.md). Only the public
+# certificates and CRL in docs/pki belong here. (*.pfx is ignored above.)
+*.p12
+*.key
+*.pvk
+*.pem
+*.p8
+*-pki-backup*.zip
+SecureVNC-pki/
+**/pki/private/
+**/pki/ca/
+pki.json

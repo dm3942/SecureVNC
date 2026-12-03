@@ -60,9 +60,9 @@ goto :exit
 
 :build_msi
 
-candle.exe -dConfiguration=Release -dBuildRoot="%BUILD_ROOT%" -dOutDir=%OUT_DIR%\ -dPlatform=%TARGET_PLATFORM% -dTargetDir=%MSI_DIR%\ -dTargetExt=.msi -dTargetFileName=%OUTPUT_MSI_NAME%.msi -dTargetName=%OUTPUT_MSI_NAME% -dTargetPath=%MSI_DIR%\%OUTPUT_MSI_NAME%.msi -dNoLicense=%NO_LICENSE_VALUE% %VAR1% -out "%OUT_DIR%\wixobj\\" -arch %TARGET_PLATFORM% -ext WixFirewallExtension.dll -ext WixUtilExtension.dll -ext WixUIExtension.dll components.wxs custom_actions.wxs features.wxs gui.wxs gui_pages.wxs Properties.wxs setup.wxs
+candle.exe -dConfiguration=Release -dBuildRoot="%BUILD_ROOT%" -dOutDir=%OUT_DIR%\ -dPlatform=%TARGET_PLATFORM% -dTargetDir=%MSI_DIR%\ -dTargetExt=.msi -dTargetFileName=%OUTPUT_MSI_NAME%.msi -dTargetName=%OUTPUT_MSI_NAME% -dTargetPath=%MSI_DIR%\%OUTPUT_MSI_NAME%.msi -dNoLicense=%NO_LICENSE_VALUE% %VAR1% -out "%OUT_DIR%\wixobj\\" -arch %TARGET_PLATFORM% -ext WixFirewallExtension.dll -ext WixUtilExtension.dll -ext WixUIExtension.dll -ext WixIIsExtension.dll components.wxs custom_actions.wxs features.wxs gui.wxs gui_pages.wxs Properties.wxs setup.wxs
 
-Light.exe -cultures:null -ext WixFirewallExtension.dll -ext WixUtilExtension.dll -ext WixUIExtension.dll -out "%MSI_DIR%\%OUTPUT_MSI_NAME%.msi" -spdb "%OUT_DIR%\wixobj\components.wixobj" "%OUT_DIR%\wixobj\custom_actions.wixobj" "%OUT_DIR%\wixobj\features.wixobj" "%OUT_DIR%\wixobj\gui.wixobj" "%OUT_DIR%\wixobj\gui_pages.wixobj" "%OUT_DIR%\wixobj\Properties.wixobj" "%OUT_DIR%\wixobj\setup.wixobj"
+Light.exe -cultures:null -ext WixFirewallExtension.dll -ext WixUtilExtension.dll -ext WixUIExtension.dll -ext WixIIsExtension.dll -out "%MSI_DIR%\%OUTPUT_MSI_NAME%.msi" -spdb "%OUT_DIR%\wixobj\components.wixobj" "%OUT_DIR%\wixobj\custom_actions.wixobj" "%OUT_DIR%\wixobj\features.wixobj" "%OUT_DIR%\wixobj\gui.wixobj" "%OUT_DIR%\wixobj\gui_pages.wixobj" "%OUT_DIR%\wixobj\Properties.wixobj" "%OUT_DIR%\wixobj\setup.wixobj"
 if errorlevel 1 exit /b 1
 
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0enlarge-error-dialog.ps1" -Msi "%MSI_DIR%\%OUTPUT_MSI_NAME%.msi"

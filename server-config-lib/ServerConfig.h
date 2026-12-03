@@ -222,6 +222,12 @@ public:
   bool isWebWindowsAccountsOnly();
   void setWebWindowsAccountsOnly(bool only);
 
+  // Web Access also asks for a code from an authenticator app (TOTP, off by
+  // default). Accounts are set up with WebTotp; when this is on, an account
+  // without an authenticator cannot log on to Web Access.
+  bool isWebTotpRequired();
+  void requireWebTotp(bool required);
+
   // "Share session" links. Each link is single-use: the first browser that
   // opens it watches, and it then stops working; a session can hand out
   // several links, one per person. A link that nobody has used expires
@@ -474,6 +480,7 @@ protected:
   bool m_allowSessionSharing;
   bool m_webAllowTls12;
   bool m_webWindowsAccountsOnly;
+  bool m_webRequireTotp;
   bool m_shareLinkEndsWithSession;
   UINT32 m_shareLinkExpiryMinutes;
   UINT32 m_shareMaxViewers;

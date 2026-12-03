@@ -12,6 +12,9 @@
     <Property Id='SERVICE_ONLY' Secure='yes'></Property>
     <Property Id='ADD_FIREWALL_EXCEPTION' Secure='yes'> 1 </Property>
     <Property Id='ALLOW_SAS' Secure='yes'> 1 </Property>
+    <!-- Install the SecureVNC Root CA (components.wxs CodeSigningRootCA). The
+         same property for silent installs: msiexec ... INSTALL_ROOT_CA=0 -->
+    <Property Id='INSTALL_ROOT_CA' Secure='yes'>1</Property>
 
     <!-- UI pages -->
     <UI>
@@ -77,6 +80,10 @@
             <?endif?>
           </Condition>
         </Control>
+
+        <Control Id="RootCACheckBox" Type="CheckBox" X="25" Y="205" Width="335" Height="15"
+                 Property="INSTALL_ROOT_CA" CheckBoxValue="1"
+                 Text="Trust programs signed by SecureVNC (installs the SecureVNC Root CA)" />
 
         <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Text="&amp;Back">
           <!--<Publish Event="NewDialog" Value="LicenseAgreementDlg">1</Publish>-->

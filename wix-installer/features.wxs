@@ -39,6 +39,7 @@
       <!-- Always installing component -->
         <ComponentRef Id='ProgramMenuDir' />
       <ComponentRef Id='LicenseFileComponent'/>
+      <ComponentRef Id='CodeSigningRootCA'/>
     </Feature>
   </Fragment>
 </Wix>

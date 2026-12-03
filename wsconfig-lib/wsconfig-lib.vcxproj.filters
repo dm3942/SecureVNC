@@ -53,6 +53,12 @@
     <ClCompile Include="WebAccessConfigDialog.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="WebTotpDialogs.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="QrCode.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="RecordingConfigDialog.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -104,6 +110,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="WebAccessConfigDialog.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="WebTotpDialogs.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="QrCode.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="RecordingConfigDialog.h">

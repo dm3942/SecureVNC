@@ -29,6 +29,7 @@
 #include "WebContent.h"
 
 #include "server-config-lib/Configurator.h"
+#include "server-config-lib/WebTotp.h"
 #include "rfb-sconn/WindowsAccess.h"
 #include "util/PasswordRecord.h"
 #include "util/AnsiStringStorage.h"
@@ -49,6 +50,9 @@ static const char SHARE_QUERY[] = "share=";
 static const size_t MAX_HEADER_SIZE = 16 * 1024;
 static const size_t MAX_BODY_SIZE = 8 * 1024;
 static const size_t MAX_CREDENTIAL_LENGTH = 256;
+// With authenticator codes on, a failed logon does not say whether the
+// password or the code was wrong.
+static const char TOTP_LOGON_FAILED[] = "Wrong user name, password or authenticator code.";
 
 //
 // Helpers.
@@ -446,6 +450,13 @@ void WebClient::sendLogonPage(const std::string &error, int status)
                      !config->isWebWindowsAccountsOnly() && config->isUsingAuthentication();
   values["VNC_HINT"] = vncPassword ?
     "\n    If the server uses a VNC password instead, leave the user name empty." : "";
+  bool totp = config->isWebTotpRequired();
+  values["TOTP_FIELD"] = totp ?
+    "\n    <label for=\"code\">Authenticator code</label>"
+    "\n    <input id=\"code\" name=\"code\" inputmode=\"numeric\" autocomplete=\"one-time-code\""
+    "\n           pattern=\"[0-9 ]{6,7}\" maxlength=\"7\" placeholder=\"6 digits\" required>" : "";
+  values["TOTP_HINT"] = totp ?
+    "\n    Then enter the 6-digit code your authenticator app shows for this computer." : "";
   sendResponse(status, status == 200 ? "OK" : "Too Many Requests",
                "text/html; charset=utf-8", fillTemplate("/logon.html", values));
 }
@@ -517,13 +528,17 @@ void WebClient::handleLogon(const Request *request)
   std::wstring user = fromUtf8(trim(fields["user"]));
   std::wstring password = fromUtf8(fields["password"]);
   wipe(&fields["password"]);
+  std::string code = fields["code"];
+  wipe(&fields["code"]);
 
   WebServer::Session session;
   std::string reason;
   bool ok = user.size() <= MAX_CREDENTIAL_LENGTH &&
             password.size() <= MAX_CREDENTIAL_LENGTH &&
-            checkLogon(user, password, &session, &reason);
+            code.size() <= 16 &&
+            checkLogon(user, password, code, &session, &reason);
   wipe(&password);
+  wipe(&code);
   clientManager->onWebLogonResult(&m_peerHost, ok);
 
   if (!ok) {
@@ -560,7 +575,8 @@ void WebClient::handleLogout(const Request *request)
 }
 
 bool WebClient::checkLogon(const std::wstring &user, const std::wstring &password,
-                           WebServer::Session *session, std::string *reason)
+                           const std::string &code, WebServer::Session *session,
+                           std::string *reason)
 {
   // The same logons as for viewers: the service accepts Windows accounts
   // only, the application what its settings enable.
@@ -586,7 +602,12 @@ bool WebClient::checkLogon(const std::wstring &user, const std::wstring &passwor
                 "name empty and enter the VNC password.";
       return false;
     }
-    return checkWindowsLogon(user, password, session, reason);
+    return checkWindowsLogon(user, password, code, session, reason);
+  }
+  if (config->isWebTotpRequired()) {
+    // Authenticator codes belong to Windows accounts.
+    *reason = "Enter your Windows user name, password and authenticator code.";
+    return false;
   }
   if (!vncAuth) {
     *reason = windowsOnly ? "This server accepts Windows accounts only: enter your Windows user name and password." :
@@ -601,8 +622,18 @@ bool WebClient::checkLogon(const std::wstring &user, const std::wstring &passwor
 }
 
 bool WebClient::checkWindowsLogon(const std::wstring &fullName, const std::wstring &password,
-                                  WebServer::Session *session, std::string *reason)
+                                  const std::string &typedCode, WebServer::Session *session,
+                                  std::string *reason)
 {
+  bool totpRequired = Configurator::getInstance()->getServerConfig()->isWebTotpRequired();
+  std::string code;
+  // No password is tried without a well-formed code: nothing is learned,
+  // and the account's failed-logon count does not grow.
+  if (totpRequired && !WebTotp::normalizeCode(typedCode, &code)) {
+    *reason = "Enter the 6-digit code from your authenticator app.";
+    return false;
+  }
+
   // DOMAIN\user, COMPUTER\user, .\user (an account on this computer),
   // user@domain, or a plain name (an account on this computer).
   std::wstring user = fullName;
@@ -645,7 +676,7 @@ bool WebClient::checkWindowsLogon(const std::wstring &fullName, const std::wstri
     }
     switch (error) {
     case ERROR_LOGON_FAILURE:
-      *reason = "Unknown user name or bad password.";
+      *reason = totpRequired ? TOTP_LOGON_FAILED : "Unknown user name or bad password.";
       break;
     case ERROR_LOGON_TYPE_NOT_GRANTED:
       *reason = "This account may not log on to this computer over the network.";
@@ -668,6 +699,36 @@ bool WebClient::checkWindowsLogon(const std::wstring &fullName, const std::wstri
     }
     return false;
   }
+
+  if (totpRequired) {
+    // The password was right; now the authenticator code, before anything
+    // else happens for this account (such as signing in its session).
+    std::vector<BYTE> sid;
+    WebTotp::Result result = WebTotp::STORE_ERROR;
+    if (WindowsAccess::getUserSid(token, &sid)) {
+      result = WebTotp::verify(Configurator::getInstance()->getServiceFlag(),
+                               (PSID)&sid.front(), code);
+    }
+    wipe(&code);
+    if (result != WebTotp::CODE_OK) {
+      const TCHAR *why =
+        result == WebTotp::NOT_SET_UP ?
+          _T("the account has no authenticator (Web Access tab, Authenticators...)") :
+        result == WebTotp::CODE_REUSED ? _T("the authenticator code was already used") :
+        result == WebTotp::WRONG_CODE ? _T("wrong authenticator code") :
+                                        _T("cannot read the authenticator secret");
+      m_log->message(_T("Web logon of %s from %s refused: %s"), typed.getString(),
+                     m_peerHost.getString(), why);
+      // A wrong code counts like a wrong password towards the lockout.
+      if (result == WebTotp::WRONG_CODE || result == WebTotp::CODE_REUSED) {
+        WindowsAccess::recordAccountLogon(typed.getString(), false);
+      }
+      CloseHandle(token);
+      *reason = TOTP_LOGON_FAILED;
+      return false;
+    }
+  }
+  wipe(&code);
 
   WindowsAccess::recordAccountLogon(typed.getString(), true);
   bool allowed = false;

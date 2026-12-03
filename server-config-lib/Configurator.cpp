@@ -489,6 +489,9 @@ bool Configurator::saveServerConfig(SettingsManager *sm)
   if (!sm->setBoolean(_T("WebAccessAllowTls12"), m_serverConfig.isWebTls12Allowed())) {
     saveResult = false;
   }
+  if (!sm->setBoolean(_T("WebAccessRequireTotp"), m_serverConfig.isWebTotpRequired())) {
+    saveResult = false;
+  }
   if (!sm->setBoolean(_T("WebAccessWindowsAccountsOnly"), m_serverConfig.isWebWindowsAccountsOnly()) ||
       !sm->setBoolean(_T("ShareLinkEndsWithSession"), m_serverConfig.isShareLinkEndingWithSession()) ||
       !sm->setUINT(_T("ShareLinkExpiryMinutes"), m_serverConfig.getShareLinkExpiryMinutes()) ||
@@ -721,6 +724,9 @@ bool Configurator::loadServerConfig(SettingsManager *sm, ServerConfig *config)
   }
   if (sm->getBoolean(_T("WebAccessWindowsAccountsOnly"), &boolVal)) {
     m_serverConfig.setWebWindowsAccountsOnly(boolVal);
+  }
+  if (sm->getBoolean(_T("WebAccessRequireTotp"), &boolVal)) {
+    m_serverConfig.requireWebTotp(boolVal);
   }
   if (sm->getBoolean(_T("ShareLinkEndsWithSession"), &boolVal)) {
     m_serverConfig.setShareLinkEndsWithSession(boolVal);

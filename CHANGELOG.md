@@ -5,13 +5,46 @@ repository, <https://github.com/chenall/tightvnc>: TightVNC 2.8.81 by GlavSoft
 LLC, plus INI-file configuration. Development builds were numbered TightVNC
 2.9.0 and 2.9.1. SecureVNC restarts at version 1.0.
 
-## SecureVNC 1.6.0 (test build): no VNC passwords, no Extra Ports, readable setup message
+## SecureVNC 1.6.0 (test build): no VNC passwords, authenticator codes for Web Access, no Extra Ports, code signing
 
 The file and product versions are 1.6.0.0 (installers `securevnc-1.6.0-setup-32bit.msi` and
 `securevnc-1.6.0-setup-64bit.msi` in `SecureVNC-build\msi`). It replaces the 1.5.1 test build, which
 had only the Extra Ports and setup message changes. The new minor version marks the removal of VNC
 passwords: Windows accounts are now the only way to log on.
 
+- **Code signing.** The programs, libraries and both MSIs are signed by *SecureVNC Project*
+  (SHA-256, with a DigiCert timestamp), a certificate issued by the new SecureVNC Root CA. The
+  installer adds the root to the computer's Trusted Root Certification Authorities store and removes
+  it on uninstall. The root may only vouch for code signing. Setup has a tick box for it, "Trust
+  programs signed by SecureVNC"; silent installs skip it with `INSTALL_ROOT_CA=0`.
+  - The public certificates and the CRL are in `docs/pki`, published at
+    <https://dm3942.github.io/SecureVNC/pki/>. The code signing certificate names those addresses
+    for its issuer (AIA) and its revocation list (CRL).
+  - `build-release.ps1` builds, signs, packages, signs the MSIs and checks every signature.
+    `signing/Sign-SecureVNCFiles.ps1` does the signing and checks. `publish-github.ps1` refuses
+    unsigned MSIs. See `signing/README.md`.
+- **Authenticator codes for Web Access (TOTP, off by default).** New setting on the Web Access tab:
+  "Also require a code from an authenticator app (TOTP)" (`WebAccessRequireTotp`). When it is on, the
+  logon page asks for a 6-digit code as well as the Windows user name and password. Codes are the
+  standard ones (RFC 6238: HMAC-SHA1, 6 digits, 30 seconds), so Microsoft Authenticator, Google
+  Authenticator, Yubico Authenticator (codes kept on a YubiKey) and others work. Viewer and Share
+  Proxy logons are unchanged.
+  - **Setting people up.** The tab's Authenticators... button lists the accounts that have an
+    authenticator. Set Up... takes a Windows account name, shows a QR code and the key for typing,
+    and saves the secret only after a correct code from the app, so a phone with the wrong time is
+    caught at once. Each account has its own secret. Set-up and removal take effect at once (not
+    with Apply). The tab refuses to turn the setting on while nobody has an authenticator.
+  - **Storage.** Secrets are kept per account SID under `Software\SecureVNC\Server\WebTotp`
+    (HKLM for the service, HKCU in application mode), in a key only SYSTEM and Administrators can
+    read, and encrypted with DPAPI.
+  - **Checks.** The code is checked after the password and before anything else happens for the
+    account, such as signing in its Windows session. Codes one step either side of the current
+    one are accepted for clock drift. A code works once: it, and any older code, is refused after a
+    logon with it. A wrong code counts towards the account's failed-logon lockout like a wrong
+    password, and towards the address ban. The page says only "Wrong user name, password or
+    authenticator code", so it never confirms a password; the server log names the actual reason.
+    An account with no authenticator cannot log on to Web Access while the setting is on.
+  - Not included yet: backup codes (an administrator sets up a new authenticator instead).
 - **Extra Ports removed.** The settings window no longer has the Extra Ports tab, and the server no
   longer starts extra listeners. Mappings left in the registry or INI file (`ExtraPorts`) are ignored,
   with a warning in the log, so no listener runs that the settings window cannot show.
