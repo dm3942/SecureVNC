@@ -323,6 +323,30 @@ puts it first in the computer's TLS group list, the same as
   `openssl s_client -connect host:port -tls1_3 -groups X25519MLKEM768` shows
   "Negotiated TLS1.3 group: X25519MLKEM768".
 
+The table shows what clients get, tested against the Share Proxy on port 443 with OpenSSL 3.5
+(`openssl s_client -connect 127.0.0.1:443 -tls1_3 -groups <groups>`):
+
+| Computer's TLS groups | Client offers only X25519MLKEM768 | Client offers only X25519 | Client offers both (current browsers) |
+| --- | --- | --- | --- |
+| Windows default: curve25519, NistP256, NistP384 | refused | X25519, TLS_AES_256_GCM_SHA384 | X25519, TLS_AES_256_GCM_SHA384 |
+| Post-quantum enabled: **X25519_MLKEM768** first, then the defaults | **X25519MLKEM768**, TLS_AES_256_GCM_SHA384 | X25519, TLS_AES_256_GCM_SHA384 | **X25519MLKEM768**, TLS_AES_256_GCM_SHA384 |
+
+The cipher is TLS_AES_256_GCM_SHA384 in every case. Clients without ML-KEM fall back to X25519.
+
+To enable or disable it by hand, from an elevated PowerShell (it takes effect for new connections
+at once, without a restart):
+
+```powershell
+Enable-TlsEccCurve -Name X25519_MLKEM768 -Position 0
+```
+
+```powershell
+Disable-TlsEccCurve -Name X25519_MLKEM768
+```
+
+Check the list with `Get-TlsEccCurve`: `X25519_MLKEM768` should be first. Group Policy (Network >
+SSL Configuration Settings > ECC Curve Order) overrides both the cmdlets and the installer option.
+
 # Software Bill of Materials (SBOM)
 
 Components built into the SecureVNC 1.6.0 binaries and installers (`SecureVNC.exe`,
