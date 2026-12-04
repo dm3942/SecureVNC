@@ -53,7 +53,8 @@ ServerConfig::ServerConfig()
   m_enableFileTransfers(false),
   // So is audio.
   m_audioEnabled(false),
-  m_sessionMode(0),
+  // Only the console session by default (SessionSelector::MODE_CONSOLE_ONLY).
+  m_sessionMode(2),
   m_sessionSwitchingDisabled(false),
   m_D3DAllowed(true),
   m_mirrorDriverAllowed(true),

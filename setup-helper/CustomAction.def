@@ -5,6 +5,8 @@ EXPORTS
 AllowSas
 WarnIfNoTls13
 CreateAccessGroups
+EnablePqcTls
+DisablePqcTls
 SetRfbPassword
 SetControlPassword
 SetViewOnlyPassword

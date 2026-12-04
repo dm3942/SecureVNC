@@ -107,6 +107,9 @@ BOOL AdministrationConfigDialog::onCommand(UINT controlID, UINT notificationID)
   return TRUE;
 }
 
+// The group offered for "Restrict session switching to" (WindowsAccess::ADMINS_GROUP).
+static const TCHAR DEFAULT_SWITCHING_GROUP[] = _T("SecureVNC Admins");
+
 // Removes spaces around a group name.
 static void trimSpaces(StringStorage *text)
 {
@@ -160,7 +163,7 @@ bool AdministrationConfigDialog::validateInput()
     CommonInputValidation::notifyValidationError(
       &m_sessionSwitchingGroup,
       _T("Enter the group whose members may switch sessions, for example ")
-      _T("\"SecureVNC Users\" or DOMAIN\\Helpdesk."));
+      _T("\"SecureVNC Admins\" or DOMAIN\\Helpdesk."));
     return false;
   }
 
@@ -250,7 +253,9 @@ void AdministrationConfigDialog::updateUI()
   m_config->getSessionSwitchingGroup(&group);
   m_noSessionSwitching.check(m_config->isSessionSwitchingDisabled());
   m_restrictSessionSwitching.check(!group.isEmpty());
-  m_sessionSwitchingGroup.setText(group.getString());
+  // Not restricted (the default): offer SecureVNC Admins, used once the box
+  // is ticked. Nothing is saved while it stays unticked.
+  m_sessionSwitchingGroup.setText(group.isEmpty() ? DEFAULT_SWITCHING_GROUP : group.getString());
   m_noSessionSwitching.setEnabled(service);
   m_restrictSessionSwitching.setEnabled(service && !m_noSessionSwitching.isChecked());
   m_sessionSwitchingGroup.setEnabled(service && !m_noSessionSwitching.isChecked() &&

@@ -41,6 +41,23 @@
                   Execute="deferred"
                   Return="ignore" />
 
+    <!-- Post-quantum TLS (ENABLE_PQC_TLS): adds X25519_MLKEM768 at the top of
+         the computer's TLS group list; uninstalling removes it again if setup
+         added it. Never fails the installation (the install log says why if
+         this Windows has no ML-KEM, or Group Policy sets the list). -->
+    <CustomAction Id="EnablePqcTls"
+                  BinaryKey="SetupHelperBin"
+                  DllEntry='EnablePqcTls'
+                  Impersonate="no"
+                  Execute="deferred"
+                  Return="ignore" />
+    <CustomAction Id="DisablePqcTls"
+                  BinaryKey="SetupHelperBin"
+                  DllEntry='DisablePqcTls'
+                  Impersonate="no"
+                  Execute="deferred"
+                  Return="ignore" />
+
     <!-- Uninstalling the server deletes its settings, its own certificates
          and private keys and its text logs, but keeps session recordings:
          the computer's (as SYSTEM) and the uninstalling user's. -->

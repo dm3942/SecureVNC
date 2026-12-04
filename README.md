@@ -61,15 +61,16 @@ The Administration tab of the server settings chooses it (service only):
 
 | Setting | Viewers see |
 |---|---|
-| Active session (default) | the console if someone uses it, else the newest Remote Desktop session, kept while viewers are connected |
+| Only connect to the console session (default) | the console, never a Remote Desktop session |
+| Active session | the console if someone uses it, else the newest Remote Desktop session, kept while viewers are connected |
 | Follow the active session | whichever session is active, switching when it changes |
-| Only connect to the console session | the console, never a Remote Desktop session |
 | Connect like Remote Desktop Connection | the session of the account they logged on with: their console or Remote Desktop session, or the logon screen of an unused console. Never someone else's session, and nobody is disconnected or locked out for them |
 
 Remote Desktop Services must be running for Remote Desktop sessions, but SecureVNC
 does not need a firewall rule for port 3389. "Don't allow session switching" and
 "Restrict session switching to" a group control who may pick another session
-from the viewer's Sessions list.
+from the viewer's Sessions list. The group box offers "SecureVNC Admins"; it
+applies only once "Restrict session switching to" is ticked (off by default).
 
 ### Starting a Windows session
 
@@ -297,6 +298,30 @@ signed by SecureVNC" in setup, or install with `INSTALL_ROOT_CA=0`:
     msiexec /i securevnc-1.6.0-setup-64bit.msi /qn INSTALL_ROOT_CA=0
 
 Fingerprints and the certificate files: [docs/pki](docs/pki/index.md).
+
+# Post-quantum encryption (installer option)
+
+SecureVNC's TLS 1.3 connections (viewer, Web Access HTTPS, Share Proxy) use
+Windows' own TLS. Windows 11 24H2/25H2 with the May 2026 update (KB5089573) or
+later, and Windows Server 2025 with KB5099536, can agree the hybrid key
+exchange **X25519MLKEM768** (X25519 plus ML-KEM-768), but Windows leaves it
+off. Ticking "Enable post-quantum encryption (X25519MLKEM768) for TLS on this
+computer" in setup (off by default), or installing with `ENABLE_PQC_TLS=1`,
+puts it first in the computer's TLS group list, the same as
+`Enable-TlsEccCurve -Name X25519_MLKEM768 -Position 0`:
+
+    msiexec /i securevnc-1.7.0-setup-64bit.msi /qn ENABLE_PQC_TLS=1
+
+- X25519, P-256 and P-384 stay in the list, so clients without ML-KEM still
+  connect. The cipher is unchanged: TLS_AES_256_GCM_SHA384 first.
+- The setting is computer-wide: other programs that use Windows TLS get it too.
+  It takes effect for new connections at once, without a restart.
+- Uninstalling removes the group again if setup added it.
+- Group Policy (ECC Curve Order) overrides the local list; the install log says
+  so. On a Windows without ML-KEM the option does nothing (logged).
+- Check with `Get-TlsEccCurve`, or from a computer with OpenSSL 3.5:
+  `openssl s_client -connect host:port -tls1_3 -groups X25519MLKEM768` shows
+  "Negotiated TLS1.3 group: X25519MLKEM768".
 
 # Software Bill of Materials (SBOM)
 

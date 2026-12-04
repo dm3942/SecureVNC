@@ -5,6 +5,30 @@ repository, <https://github.com/chenall/tightvnc>: TightVNC 2.8.81 by GlavSoft
 LLC, plus INI-file configuration. Development builds were numbered TightVNC
 2.9.0 and 2.9.1. SecureVNC restarts at version 1.0.
 
+## SecureVNC 1.7.0 (test build): post-quantum TLS option, console session first
+
+The file and product versions are 1.7.0.0 (installers `securevnc-1.7.0-setup-32bit.msi` and
+`securevnc-1.7.0-setup-64bit.msi`).
+
+- **Post-quantum encryption (installer option, off by default).** Setup has a new tick box,
+  "Enable post-quantum encryption (X25519MLKEM768) for TLS on this computer"; silent installs use
+  `ENABLE_PQC_TLS=1`. It puts the hybrid key exchange X25519_MLKEM768 (X25519 plus ML-KEM-768) first
+  in the computer's TLS group list, as `Enable-TlsEccCurve -Name X25519_MLKEM768 -Position 0` does.
+  SecureVNC's TLS is Windows' own, so the viewer connection, Web Access HTTPS and the Share Proxy
+  all use it with clients that offer it (current Chrome, Edge and Firefox do).
+  - X25519, P-256 and P-384 stay as fallback for clients without ML-KEM. The cipher suites are not
+    changed: TLS_AES_256_GCM_SHA384 stays first.
+  - It needs Windows 11 24H2/25H2 with KB5089573 or later, or Windows Server 2025 with KB5099536;
+    elsewhere setup logs that it was skipped. Group Policy (ECC Curve Order) overrides it, also
+    logged. Uninstalling removes the group again if setup added it.
+  - Tested: with the group enabled, `openssl s_client -tls1_3 -groups X25519MLKEM768` agreed
+    X25519MLKEM768 with TLS_AES_256_GCM_SHA384, and a client offering only X25519 still connected.
+- **Console session first.** On the Administration tab, "Only connect to the console session" is now
+  the first Windows Sessions option and the default for new installations. Existing settings are
+  kept.
+- **Session switching group.** "Restrict session switching to" now offers "SecureVNC Admins". It
+  stays unticked by default, so session switching is not restricted until an administrator ticks it.
+
 ## SecureVNC 1.6.0 (test build): no VNC passwords, authenticator codes for Web Access, no Extra Ports, code signing
 
 The file and product versions are 1.6.0.0 (installers `securevnc-1.6.0-setup-32bit.msi` and

@@ -135,6 +135,13 @@
         AND NOT REMOVE
       </Custom>
 
+      <Custom Action="EnablePqcTls" After="InstallFiles">
+        ENABLE_PQC_TLS = 1 AND NOT REMOVE
+      </Custom>
+      <Custom Action="DisablePqcTls" Before="RemoveFiles">
+        <![CDATA[REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE]]>
+      </Custom>
+
       <Custom Action="CreateAccessGroups" After="InstallFiles">
         <![CDATA[&Server=3]]> AND NOT REMOVE
       </Custom>
