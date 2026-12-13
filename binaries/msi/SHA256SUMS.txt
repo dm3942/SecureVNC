@@ -1,2 +1,2 @@
-e7586b455a653e247c9314e682fcf94769ebfd21752f9d7861c5beaf487f3667  securevnc-1.7.0-setup-32bit.msi
-73b83008239dbe32a326d599c8eda46d249588af596b894b4da2cecb57b08e11  securevnc-1.7.0-setup-64bit.msi
+fe9dada9b3deacc76c7a6b7f446d491e5e017f85a47cefbf7aa2b31a9fa3f8c1  securevnc-1.7.1-setup-32bit.msi
+1d27b51832749b5d059b35f28f405a11ca4106d7904beb262e1e59f6452643ce  securevnc-1.7.1-setup-64bit.msi
