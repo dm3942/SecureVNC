@@ -397,9 +397,8 @@ void RfbInitializer::doTightAuth()
     }
     if (vncAuth) {
       authInfo.addCap(AuthDefs::LONGPASS, VendorDefs::WINAUTH, AuthDefs::SIG_LONGPASS);
-      if (hasClassicPassword()) {
-        authInfo.addCap(AuthDefs::VNC, VendorDefs::STANDARD, AuthDefs::SIG_VNC);
-      }
+      // Classic VNC authentication (8-character DES challenge) was removed:
+      // it is never offered.
     }
     m_output->writeUInt32(authInfo.getCapCount());
     authInfo.sendCaps(m_output);
@@ -421,9 +420,9 @@ void RfbInitializer::doTightAuth()
 
 void RfbInitializer::doAuth(UINT32 authType)
 {
-  if (authType == AuthDefs::VNC) {
-    doVncAuth();
-  } else if (authType == AuthDefs::SSPI) {
+  // Classic VNC authentication (AuthDefs::VNC) is not supported: it falls
+  // through to the refusal below.
+  if (authType == AuthDefs::SSPI) {
     doSspiAuth();
   } else if (authType == AuthDefs::LONGPASS) {
     doLongPassAuth();
@@ -452,59 +451,6 @@ void RfbInitializer::doAuth(UINT32 authType)
   if (m_minorVerNum >= 8 || authType != AuthDefs::NONE) {
     m_output->writeUInt32(0); // FIXME: Use a named constant instead of 0.
   }
-}
-
-void RfbInitializer::doVncAuth()
-{
-  UINT8 challenge[16];
-  srand((unsigned)time(0));
-  for (int i = 0; i < sizeof(challenge); i++) {
-    challenge[i] = rand() & 0xff;
-  }
-
-  m_output->writeFully(challenge, sizeof(challenge));
-  UINT8 response[16];
-  m_input->readFully(response, sizeof(response));
-  // Checking for a ban after auth.
-  checkForBan();
-
-  // Comparing the challenge with the response.
-  ServerConfig *srvConf = Configurator::getInstance()->getServerConfig();
-  bool hasPrim = srvConf->hasPrimaryPassword();
-  bool hasRdly = srvConf->hasReadOnlyPassword();
-
-  if (!hasPrim && !hasRdly) {
-    throw AuthException(_T("No VNC password is set on this server"));
-  }
-
-  // Classic VNC authentication only sees 8 characters, so passwords longer
-  // than that are never checked here (they need AuthDefs::LONGPASS).
-  UINT8 record[ServerConfig::PASSWORD_RECORD_SIZE];
-  UINT8 classicPass[PasswordRecord::CLASSIC_PASSWORD_LENGTH];
-  if (hasPrim) {
-    srvConf->getPrimaryPassword(record);
-    if (PasswordRecord::hasClassicPassword(record)) {
-      PasswordRecord::getClassicPassword(record, classicPass);
-      VncPassCrypt passCrypt;
-      passCrypt.updatePlain(classicPass);
-      if (passCrypt.challengeAndResponseIsValid(challenge, response)) {
-        return;
-      }
-    }
-  }
-  if (hasRdly) {
-    srvConf->getReadOnlyPassword(record);
-    if (PasswordRecord::hasClassicPassword(record)) {
-      PasswordRecord::getClassicPassword(record, classicPass);
-      VncPassCrypt passCrypt;
-      passCrypt.updatePlain(classicPass);
-      if (passCrypt.challengeAndResponseIsValid(challenge, response)) {
-        m_viewOnlyAuth = true;
-        return;
-      }
-    }
-  }
-  failPasswordAuth();
 }
 
 void RfbInitializer::doLongPassAuth()
@@ -917,14 +863,13 @@ void RfbInitializer::initAuthenticate()
     bool vncAuth;
     bool windowsAuth;
     getAllowedAuth(&vncAuth, &windowsAuth);
-    UINT32 primSecType = SecurityDefs::VNC;
-    if (!vncAuth || !hasClassicPassword()) {
-      // Long passwords and Windows authentication exist only inside the
-      // Tight security type, so then there is no VNC-compatible type to offer.
-      // No logon method at all is no entry, never "no authentication".
-      primSecType = (vncAuth || windowsAuth || hasNoLogonMethod()) ? SecurityDefs::INVALID
-                                                                  : SecurityDefs::NONE;
-    }
+    // Classic VNC authentication is never offered (removed: it used an
+    // 8-character DES challenge). Long passwords and Windows authentication
+    // exist only inside the Tight security type, so there is no
+    // VNC-compatible type to offer. No logon method at all is no entry, never
+    // "no authentication".
+    UINT32 primSecType = (vncAuth || windowsAuth || hasNoLogonMethod()) ? SecurityDefs::INVALID
+                                                                       : SecurityDefs::NONE;
     // Encryption also exists only inside the Tight security type.
     if (!m_transportEncrypted) {
       primSecType = SecurityDefs::INVALID;

@@ -82,8 +82,9 @@ int QueryConnectionApplication::execute(const TCHAR *peerAddr, bool acceptByDefa
 
   Environment::getCurrentModulePath(&curModulePath);
 
-  command.format(_T("%s %s %s %s %s %s %d"),
-                 curModulePath.getString(),
+  // The program path and the peer address are quoted: the install folder has
+  // spaces in it (CWE-428), and the peer address is one argument.
+  command.format(_T("%s %s \"%s\" %s %s %d"),
                  QueryConnectionCommandLine::QUERY_CONNECTION,
                  QueryConnectionCommandLine::PEER_ADDR,
                  peerAddr,
@@ -100,9 +101,10 @@ int QueryConnectionApplication::execute(const TCHAR *peerAddr, bool acceptByDefa
   // Run command in separate process.
   Configurator* conf = Configurator::getInstance();
   if (conf->getServiceFlag()) {
-    process = new CurrentConsoleProcess(&log, conf->getServerConfig()->getConnectToRdpFlag(), command.getString());
+    process = new CurrentConsoleProcess(&log, conf->getServerConfig()->getConnectToRdpFlag(),
+                                        curModulePath.getString(), command.getString());
   } else {
-    process = new Process(command.getString());
+    process = new Process(curModulePath.getString(), command.getString());
   }
 
   try {

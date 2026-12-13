@@ -28,10 +28,12 @@
 
 SharedMemory::SharedMemory(const TCHAR *name, size_t size)
 : m_hToMap(0),
-  m_memory(0)
+  m_memory(0),
+  m_isNew(false)
 {
   try {
     bool needToInit = createFile(name, size);
+    m_isNew = needToInit;
     mapViewOfFile();
     if (needToInit) {
       memset(m_memory, 0, size);

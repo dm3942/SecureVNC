@@ -23,6 +23,7 @@
 //
 
 #include "ThemeLib.h"
+#include "win-system/SafeDllSearch.h"
 
 PFNOPENTHEMEDATA ThemeLib::s_OpenThemeData = NULL;
 PFNDRAWTHEMEBACKGROUND ThemeLib::s_DrawThemeBackground = NULL;
@@ -44,7 +45,8 @@ ThemeLib::~ThemeLib()
 
 bool ThemeLib::initialize()
 {
-  s_lib = LoadLibrary(_T("UXTHEME.DLL"));
+  // From the system folder only, not the program's folder (CWE-427).
+  s_lib = SafeDllSearch::loadSystemLibrary(_T("uxtheme.dll"));
   if (s_lib) {
 
     s_OpenThemeData = (PFNOPENTHEMEDATA)GetProcAddress(s_lib, "OpenThemeData");

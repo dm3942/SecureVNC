@@ -29,6 +29,7 @@
 #include "ConnectionListener.h"
 #include "ViewerCmdLine.h"
 #include "ViewerDataReset.h"
+#include "win-system/SafeDllSearch.h"
 #include "win-system/DataReset.h"
 #include "util/ResourceLoader.h"
 #include "network/TlsChannel.h"
@@ -37,6 +38,7 @@
 int APIENTRY _tWinMain(HINSTANCE hInstance, HINSTANCE,
                        LPTSTR lpCmdLine, int nCmdShow)
 {
+  SafeDllSearch::restrict(); // System DLLs from the system folder only.
   // -reset-settings, -reset-all, ...: delete data and exit, before the log
   // is opened or settings are loaded.
   int resetExitCode = 0;

@@ -23,6 +23,7 @@
 //
 
 #include "HookInstaller.h"
+#include <vector>
 
 #ifndef _WIN64
 const TCHAR HookInstaller::LIBRARY_NAME[] = _T("screenhooks32.dll");
@@ -37,10 +38,26 @@ typedef bool (*SetHookFunction)(HWND targedWinHwnd);
 typedef bool (*UnsetHookFunction)();
 
 HookInstaller::HookInstaller()
-: m_lib(LIBRARY_NAME),
-  m_pSetHook(0),
+: m_pSetHook(0),
   m_pUnSetHook(0)
 {
+  // By full path from the program's folder: bare names are looked up in the
+  // system folder only.
+  // (GetModuleFileName directly: hookldr.exe does not link the log library
+  // that Environment needs.)
+  std::vector<TCHAR> module(32768);
+  DWORD length = GetModuleFileName(0, &module[0], (DWORD)module.size());
+  if (length == 0 || length >= module.size()) {
+    throw Exception(_T("Cannot find the program's folder"));
+  }
+  StringStorage path(&module[0]);
+  size_t slash = path.findLast(_T('\\'));
+  if (slash == (size_t)-1) {
+    throw Exception(_T("Cannot find the program's folder"));
+  }
+  path.getSubstring(&path, 0, slash);
+  path.appendString(LIBRARY_NAME);
+  m_lib.init(path.getString());
 }
 
 HookInstaller::~HookInstaller()

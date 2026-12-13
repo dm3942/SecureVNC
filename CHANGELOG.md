@@ -5,6 +5,39 @@ repository, <https://github.com/chenall/tightvnc>: TightVNC 2.8.81 by GlavSoft
 LLC, plus INI-file configuration. Development builds were numbered TightVNC
 2.9.0 and 2.9.1. SecureVNC restarts at version 1.0.
 
+## SecureVNC 1.7.1 (test build): security assessment at rest (SAST) fixes
+
+The file and product versions are 1.7.1.0 (installers `securevnc-1.7.1-setup-32bit.msi` and
+`securevnc-1.7.1-setup-64bit.msi`). Fixes from the December 2026 code scan; the findings, the false
+positives and the tests are in [docs/security/SAST-2026-12.md](docs/security/SAST-2026-12.md).
+
+- **Quoted program paths (C1b, CWE-428).** The accept/reject prompt started
+  `C:\Program Files\SecureVNC\SecureVNC.exe` without quotes, so Windows first tried `C:\Program.exe`;
+  `hookldr.exe` was started the same way. `Process` now quotes the program path and passes it to
+  Windows as the program name (`lpApplicationName`), so no caller can get this wrong. The prompt's
+  peer address is quoted, and the Share Proxy user name shown in it has all whitespace, control
+  characters and `"` replaced by `_`.
+- **System DLLs from the system folder only (M5, CWE-427).** `uxtheme.dll`, `sas.dll`, `winsta.dll`
+  and the other Windows DLLs loaded at run time came from the program's folder first, so a viewer
+  run from Downloads could load a planted DLL. They now load from `System32` only
+  (`win-system/SafeDllSearch.h`), and SecureVNC, the viewer, the recordings app and `hookldr.exe`
+  limit the DLL search at start. SecureVNC's own DLLs (`screenhooks32/64.dll`, `SecureVNCTls12.dll`)
+  are loaded by full path.
+- **Unpredictable pipe and shared-memory names (M6).** The service's shared memory and the two
+  private pipes were named from `srand(time(0))`. They now use 128 random bits (`BCryptGenRandom`,
+  `win-system/RandomName.h`); the private pipes are created with `FILE_FLAG_FIRST_PIPE_INSTANCE`, and
+  the service refuses a shared-memory name that already exists, so another program cannot create
+  them first.
+- **Classic VNC challenge removed (M6).** `doVncAuth` and the VNC security type were unreachable since
+  1.6.0 (VNC passwords were removed) and are now gone from the server.
+- **zlib 1.4 (M3).** `zlib/` updated from 1.2.13 (2022) to 1.4 (November 2026). CVE-2026-4738 itself
+  did not apply (it is in `contrib/infback9`, which SecureVNC does not include).
+- **`getLocalIPAddrString` rewritten (M4).** It uses `getaddrinfo`/`getnameinfo` instead of the
+  deprecated `gethostbyname`, and always ends its text inside the buffer (the old code could leave it
+  unterminated, or write one byte before an empty buffer).
+- Not changed, with reasons in the SAST page: the Defender scan, `Shell.cpp` and `RdpSessionHost.cpp`
+  command lines (false positives), poco (not used) and the GitHub IP allow list (personal account).
+
 ## SecureVNC 1.7.0 (test build): post-quantum TLS option, console session first
 
 The file and product versions are 1.7.0.0 (installers `securevnc-1.7.0-setup-32bit.msi` and

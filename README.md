@@ -234,6 +234,7 @@ the changes, so treat them as self-assessments, not an independent review.
 The findings each later version fixes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 - [SecureVNC 1.0 Security Re-assessment (PDF)](docs/security/SecureVNC%201.0%20Security%20Re-assessment.pdf) ([Word](docs/security/SecureVNC%201.0%20Security%20Re-assessment.docx)), 4 November 2026, updated for 1.1: TightVNC 2.9.0 compared with SecureVNC 1.0 and 1.1, findings SBD-01 to SBD-21 and SOC 2 F-01 to F-19.
+- [SAST: security assessment at rest, December 2026](docs/security/SAST-2026-12.md), 13 December 2026: a scanner's review of the SecureVNC and Share Proxy source (2 Critical, 2 High, 6 Medium), which findings were real, which were false positives and why, and the fixes in SecureVNC 1.7.1 and Share Proxy 1.7.2.
 
 # Server certificate
 

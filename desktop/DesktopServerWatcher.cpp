@@ -34,6 +34,7 @@
 #include "win-system/WinStaLibrary.h"
 #include "win-system/WinHandles.h"
 #include "win-system/SharedMemory.h"
+#include "win-system/RandomName.h"
 
 #include <time.h>
 
@@ -77,11 +78,13 @@ void DesktopServerWatcher::execute()
   while (!isTerminating()) {
     try {
       StringStorage shMemName(_T("Global\\"));
-      srand((unsigned)time(0));
-      for (int i = 0; i < 20; i++) {
-        shMemName.appendChar('a' + rand() % ('z' - 'a'));
-      }
+      RandomName::append(&shMemName);
       SharedMemory sharedMemory(shMemName.getString(), 72);
+      // A random name that exists already was made by another program: do
+      // not use it.
+      if (!sharedMemory.isNew()) {
+        throw Exception(_T("The desktop server's shared memory name is already in use"));
+      }
       UINT64 *mem = (UINT64 *)sharedMemory.getMemPointer();
 
       // Sets memory ready flag to false.

@@ -27,6 +27,7 @@
 #include "util/winhdr.h"
 #include "util/CommandLine.h"
 #include "win-system/WinCommandLineArgs.h"
+#include "win-system/SafeDllSearch.h"
 
 #include "tvnserver-app/TvnService.h"
 #include "tvnserver-app/TvnServerApplication.h"
@@ -51,6 +52,7 @@
 int APIENTRY _tWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
                        LPTSTR lpCmdLine, int nCmdShow)
 {
+  SafeDllSearch::restrict(); // System DLLs from the system folder only.
   LogWriter preLog(0);
 
   // Life time of the sysLog must be greater than a TvnService object

@@ -50,7 +50,8 @@ public:
    */
   PipeServer(const TCHAR *name, unsigned int bufferSize,
              SecurityAttributes *secAttr = 0,
-             DWORD milliseconds = INFINITE) throw(Exception);
+             DWORD milliseconds = INFINITE,
+             bool firstInstanceOnly = false) throw(Exception);
   /**
    * Destroys pipe server.
    */
@@ -83,6 +84,11 @@ public:
 
 private:
   void createServerPipe() throw(Exception);
+
+  // A private pipe: the first CreateNamedPipe must make a new pipe, not join
+  // one another program created under the same name (pipe squatting).
+  bool m_firstInstanceOnly;
+  bool m_created;
 private:
   StringStorage m_pipeName;
   WindowsEvent m_winEvent;

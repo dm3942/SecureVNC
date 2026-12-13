@@ -25,6 +25,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <vector>
+#include <string>
+#include <algorithm>
+#include <ws2tcpip.h>
 
 #include "sockdefs.h"
 #include "SocketAddressIPv4.h"
@@ -38,30 +41,61 @@ LocalMutex SocketAddressIPv4::s_resolveMutex;
 
 void getLocalIPAddrString(char *buffer, int buflen)
 {
-  char namebuf[256];
-
-  if (gethostname(namebuf, 256) != 0) {
-    strncpy(buffer, "Host name unavailable", buflen);
+  // Rewritten (security review, December 2026): getaddrinfo instead of the
+  // deprecated gethostbyname, and a result that is always NUL-terminated and
+  // never written outside the buffer.
+  if (buffer == 0 || buflen <= 0) {
     return;
-  };
-
-  HOSTENT *ph = gethostbyname(namebuf);
-  if (!ph) {
-    strncpy(buffer, "IP address unavailable", buflen);
-    return;
-  };
-
-  *buffer = '\0';
-  char digtxt[5];
-  for (int i = 0; ph->h_addr_list[i]; i++) {
-    for (int j = 0; j < ph->h_length; j++) {
-      sprintf(digtxt, "%d.", (unsigned char) ph->h_addr_list[i][j]);
-      strncat(buffer, digtxt, (buflen-1)-strlen(buffer));
-    }
-  buffer[strlen(buffer)-1] = '\0';
-  if (ph->h_addr_list[i+1] != 0)
-    strncat(buffer, ", ", (buflen-1)-strlen(buffer));
   }
+  std::string result;
+
+  char hostName[256];
+  if (gethostname(hostName, sizeof(hostName)) != 0) {
+    result = "Host name unavailable";
+  } else {
+    hostName[sizeof(hostName) - 1] = '\0';
+    ADDRINFOA hints;
+    memset(&hints, 0, sizeof(hints));
+    hints.ai_family = AF_INET;          // The server listens on IPv4.
+    hints.ai_socktype = SOCK_STREAM;
+    ADDRINFOA *list = 0;
+    if (getaddrinfo(hostName, 0, &hints, &list) != 0 || list == 0) {
+      result = "IP address unavailable";
+    } else {
+      std::vector<std::string> seen;
+      for (ADDRINFOA *item = list; item != 0; item = item->ai_next) {
+        if (item->ai_family != AF_INET || item->ai_addr == 0 ||
+            item->ai_addrlen < sizeof(sockaddr_in)) {
+          continue;
+        }
+        char text[NI_MAXHOST] = { 0 };
+        if (getnameinfo(item->ai_addr, (socklen_t)item->ai_addrlen, text, sizeof(text),
+                        0, 0, NI_NUMERICHOST) != 0) {
+          continue;
+        }
+        if (std::find(seen.begin(), seen.end(), std::string(text)) != seen.end()) {
+          continue;
+        }
+        seen.push_back(text);
+        if (!result.empty()) {
+          result += ", ";
+        }
+        result += text;
+      }
+      freeaddrinfo(list);
+      if (result.empty()) {
+        result = "IP address unavailable";
+      }
+    }
+  }
+
+  // Copy what fits and always end with a NUL.
+  size_t length = result.size();
+  if (length > (size_t)buflen - 1) {
+    length = (size_t)buflen - 1;
+  }
+  memcpy(buffer, result.c_str(), length);
+  buffer[length] = '\0';
 }
 
 SocketAddressIPv4::SocketAddressIPv4()

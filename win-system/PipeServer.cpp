@@ -32,11 +32,14 @@
 
 PipeServer::PipeServer(const TCHAR *name, unsigned int bufferSize,
                        SecurityAttributes *secAttr,
-                       DWORD milliseconds)
+                       DWORD milliseconds,
+                       bool firstInstanceOnly)
 : m_milliseconds(milliseconds),
   m_secAttr(secAttr),
   m_serverPipe(INVALID_HANDLE_VALUE),
-  m_bufferSize(bufferSize)
+  m_bufferSize(bufferSize),
+  m_firstInstanceOnly(firstInstanceOnly),
+  m_created(false)
 {
   m_pipeName.format(_T("\\\\.\\pipe\\%s"), name);
 
@@ -45,9 +48,11 @@ PipeServer::PipeServer(const TCHAR *name, unsigned int bufferSize,
 
 void PipeServer::createServerPipe()
 {
+  DWORD firstInstance = (m_firstInstanceOnly && !m_created) ? FILE_FLAG_FIRST_PIPE_INSTANCE : 0;
   m_serverPipe = CreateNamedPipe(m_pipeName.getString(),   // pipe name
                                  PIPE_ACCESS_DUPLEX |      // read/write access
-                                 FILE_FLAG_OVERLAPPED,     // overlapped mode
+                                 FILE_FLAG_OVERLAPPED |    // overlapped mode
+                                 firstInstance,            // private: must be new
                                  PIPE_TYPE_BYTE |          // message type pipe
                                  PIPE_READMODE_BYTE |      // message-read mode
                                  PIPE_WAIT |               // blocking mode
@@ -65,6 +70,7 @@ void PipeServer::createServerPipe()
     errMess.format(_T("CreateNamedPipe failed, error code = %d"), GetLastError());
     throw Exception(errMess.getString());
   }
+  m_created = true;
 }
 
 NamedPipe *PipeServer::accept()

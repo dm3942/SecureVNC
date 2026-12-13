@@ -107,6 +107,15 @@ protected:
    */
   StringStorage getCommandLineString();
 
+  /**
+   * Returns the program path without quotes, for lpApplicationName, when the
+   * path and the arguments were given separately; otherwise an empty string
+   * (the caller then passes NULL and the path is part of the command line).
+   * Passing the program name stops Windows from splitting a path that has
+   * spaces in it (CWE-428).
+   */
+  StringStorage getApplicationName();
+
   // Fills the STARTUPINFO structure.
   // Before to use the STARTUPINFO structure in this class a function
   // must to call this function.

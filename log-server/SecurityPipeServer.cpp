@@ -24,6 +24,7 @@
 
 #include "SecurityPipeServer.h"
 #include "win-system/PipeServer.h"
+#include "win-system/RandomName.h"
 #include "win-system/PipeClient.h"
 #include "io-lib/DataInputStream.h"
 #include "io-lib/DataOutputStream.h"
@@ -74,11 +75,8 @@ void SecurityPipeServer::generateSecConnection(Channel *tempPublChan)
 
     // Give to process exclusive pipe handles
     StringStorage randomName;
-    srand((unsigned)time(0));
-    for (int i = 0; i < 20; i++) {
-      randomName.appendChar('a' + rand() % ('z' - 'a'));
-    }
-    PipeServer pipeServer(randomName.getString(), m_bufferSize, 0, 1000);
+    RandomName::append(&randomName);
+    PipeServer pipeServer(randomName.getString(), m_bufferSize, 0, 1000, true);
     otherSideChannel = PipeClient::connect(randomName.getString(), m_bufferSize);
     m_secChannel = pipeServer.accept();
 

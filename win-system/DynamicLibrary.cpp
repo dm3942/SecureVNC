@@ -23,6 +23,7 @@
 //
 
 #include "DynamicLibrary.h"
+#include "SafeDllSearch.h"
 
 #include <crtdbg.h>
 
@@ -46,7 +47,9 @@ DynamicLibrary::~DynamicLibrary()
 
 void DynamicLibrary::init(const TCHAR *filename)
 {
-  m_module = LoadLibrary(filename);
+  // A bare name is a Windows DLL: load it from the system folder only, never
+  // from the program's folder or the current folder. A full path is used as is.
+  m_module = SafeDllSearch::loadSystemLibrary(filename);
 
   if (m_module == 0) {
     StringStorage errMsg;

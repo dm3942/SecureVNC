@@ -92,9 +92,11 @@ void Process::start()
   PROCESS_INFORMATION pi;
 
   StringStorage commandLine = getCommandLineString();
+  StringStorage applicationName = getApplicationName();
 
   _ASSERT(!commandLine.isEmpty());
-  if (CreateProcess(NULL, (LPTSTR) commandLine.getString(),
+  if (CreateProcess(applicationName.isEmpty() ? NULL : applicationName.getString(),
+                    (LPTSTR) commandLine.getString(),
                     NULL, NULL, m_handlesIsInherited, NULL, NULL, NULL,
                     &sti, &pi) == 0) {
     throw SystemException();
@@ -147,8 +149,30 @@ StringStorage Process::getCommandLineString()
     return m_path;
   }
 
-  result.format(_T("%s %s"), m_path.getString(), m_args.getString());
+  // The path is a program name on its own here: quote it, so that a path with
+  // spaces is not split into a shorter program name and arguments.
+  if (m_path.getString()[0] == _T('"')) {
+    result.format(_T("%s %s"), m_path.getString(), m_args.getString());
+  } else {
+    result.format(_T("\"%s\" %s"), m_path.getString(), m_args.getString());
+  }
 
+  return result;
+}
+
+StringStorage Process::getApplicationName()
+{
+  StringStorage result;
+  if (m_args.isEmpty() || m_path.isEmpty()) {
+    return result;
+  }
+  const TCHAR *path = m_path.getString();
+  size_t length = m_path.getLength();
+  if (length >= 2 && path[0] == _T('"') && path[length - 1] == _T('"')) {
+    m_path.getSubstring(&result, 1, length - 2);
+  } else if (path[0] != _T('"')) {
+    result = m_path;
+  }
   return result;
 }
 

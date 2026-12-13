@@ -70,12 +70,15 @@ void CurrentConsoleProcess::start()
     HANDLE userToken = WTS::duplicateSessionToken(m_sessionId, m_log);
 
     StringStorage commandLine = getCommandLineString();
+    StringStorage applicationName = getApplicationName();
 
     m_log->debug(_T("Try CreateProcessAsUser(%p, 0, %s, 0, 0, %d, NORMAL_PRIORITY_CLASS, 0, 0,")
                _T(" sti, pi)"),
                (void *)userToken, commandLine.getString(),
                (int)m_handlesIsInherited);
-    if (CreateProcessAsUser(userToken, 0, (LPTSTR) commandLine.getString(),
+    if (CreateProcessAsUser(userToken,
+      applicationName.isEmpty() ? 0 : applicationName.getString(),
+      (LPTSTR) commandLine.getString(),
       0, 0, m_handlesIsInherited, NORMAL_PRIORITY_CLASS, 0, 0, &sti,
       &pi) == 0) {
         throw SystemException();

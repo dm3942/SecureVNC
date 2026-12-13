@@ -35,6 +35,9 @@ public:
   virtual ~SharedMemory();
 
   void *getMemPointer() { return m_memory; }
+  // False when an object of this name existed already (it was opened, not
+  // created).
+  bool isNew() const { return m_isNew; }
 
 protected:
   // Return true if need to init
@@ -46,6 +49,7 @@ protected:
 
   HANDLE m_hToMap;
   void *m_memory;
+  bool m_isNew;
 };
 
 #endif // __SHAREDMEMORY_H__

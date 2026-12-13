@@ -37,6 +37,8 @@
 #include <shlobj.h>
 #include <gdiplus.h>
 
+#include "../win-system/SafeDllSearch.h"
+
 #include <algorithm>
 #include <string>
 #include <vector>
@@ -671,6 +673,7 @@ static void openSlideshow(const Session *session)
 
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, LPWSTR commandLine, int show)
 {
+  SafeDllSearch::restrict(); // System DLLs from the system folder only.
   g_instance = instance;
   INITCOMMONCONTROLSEX controls = { sizeof(controls), ICC_LISTVIEW_CLASSES | ICC_BAR_CLASSES };
   InitCommonControlsEx(&controls);

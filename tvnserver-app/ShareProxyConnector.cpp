@@ -769,12 +769,19 @@ void ShareProxyConnector::onSessionRequest(const JsonValue &request)
   policy.audio = perms["audio"].boolean();
   policy.sessionId = fromUtf8(sessionId);
   policy.userSid = userSid;
-  // One word for the accept prompt's command line.
+  // One word for the accept prompt's command line, where it is also quoted:
+  // no spaces, tabs, line breaks, other control characters or quotes.
   StringStorage label;
   label.format(_T("%s/ShareProxy"), proxyUser.getString());
   std::vector<TCHAR> chars(label.getString(), label.getString() + label.getLength() + 1);
-  for (size_t i = 0; i < chars.size(); i++) {
-    if (chars[i] == _T(' ') || chars[i] == _T('"')) chars[i] = _T('_');
+  for (size_t i = 0; i + 1 < chars.size(); i++) {
+    TCHAR c = chars[i];
+    if (c <= _T(' ') || c == 0x7F || c == _T('"') || (c >= 0x80 && c <= 0x9F) ||
+        c == 0x85 || c == 0xA0 || c == 0x1680 || (c >= 0x2000 && c <= 0x200F) ||
+        c == 0x2028 || c == 0x2029 || c == 0x202F || c == 0x205F || c == 0x3000 ||
+        c == 0xFEFF) {
+      chars[i] = _T('_');
+    }
   }
   policy.label.setString(&chars[0]);
 

@@ -107,7 +107,6 @@ protected:
 
   void doAuth(UINT32 authType);
   void doTightAuth();
-  void doVncAuth();
   void doLongPassAuth();
   void doSspiAuth();
   void doSavedCredentialsAuth();

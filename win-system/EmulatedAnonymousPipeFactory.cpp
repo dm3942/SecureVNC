@@ -26,7 +26,7 @@
 #include "win-system/SecurityAttributes.h"
 #include "win-system/PipeServer.h"
 #include "win-system/PipeClient.h"
-#include <time.h>
+#include "win-system/RandomName.h"
 
 EmulatedAnonymousPipeFactory::EmulatedAnonymousPipeFactory(unsigned int bufferSize, LogWriter *log)
 : m_bufferSize(bufferSize),
@@ -46,7 +46,7 @@ void EmulatedAnonymousPipeFactory::generatePipes(NamedPipe **serverPipe, bool se
 
   StringStorage randomName;
   getUniqPipeName(&randomName);
-  PipeServer pipeServer(randomName.getString(), m_bufferSize, 0, 1000);
+  PipeServer pipeServer(randomName.getString(), m_bufferSize, 0, 1000, true);
   *clientPipe = PipeClient::connect(randomName.getString(), m_bufferSize);
   *serverPipe = pipeServer.accept();
 
@@ -68,8 +68,5 @@ void EmulatedAnonymousPipeFactory::generatePipes(NamedPipe **serverPipe, bool se
 
 void EmulatedAnonymousPipeFactory::getUniqPipeName(StringStorage *result)
 {
-  srand((unsigned)time(0));
-  for (int i = 0; i < 20; i++) {
-    result->appendChar('a' + rand() % ('z' - 'a'));
-  }
+  RandomName::append(result);
 }

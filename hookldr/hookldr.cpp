@@ -26,10 +26,12 @@
 #include "util/StringParser.h"
 #include "HookLoaderApplication.h"
 #include "tvnserver-app/NamingDefs.h"
+#include "win-system/SafeDllSearch.h"
 
 int APIENTRY _tWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
                        LPTSTR lpCmdLine, int nCmdShow)
 {
+  SafeDllSearch::restrict(); // System DLLs from the system folder only.
   try {
     HookLoaderApplication application(hInstance,
                                       WindowNames::WINDOW_CLASS_NAME,
